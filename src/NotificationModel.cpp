@@ -20,7 +20,7 @@
 #include "NotificationModel.h"
 #include "Notification.h"
 
-#include <unity/shell/notifications/ModelInterface.h>
+#include <lomiri/shell/notifications/ModelInterface.h>
 
 #include <QDebug>
 #include <QTimer>
@@ -30,7 +30,7 @@
 #include <QStringListModel>
 #include <QQmlEngine>
 
-using namespace unity::shell::notifications;
+using namespace lomiri::shell::notifications;
 
 struct NotificationModelPrivate {
     QList<QSharedPointer<Notification> > displayedNotifications;

@@ -1,2 +1,2 @@
-module Unity.Notifications
+module Lomiri.Notifications
 plugin notifyplugin

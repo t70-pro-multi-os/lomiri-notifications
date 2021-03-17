@@ -16,8 +16,8 @@
 
 import QtQuick 2.0
 import QtTest 1.0
-import Unity.Notifications 0.1 as Notifications
-import Unity.Notifications.Mocks 0.1 as NotificationMocks
+import Lomiri.Notifications 0.1 as Notifications
+import Lomiri.Notifications.Mocks 0.1 as NotificationMocks
 
 TestCase {
 

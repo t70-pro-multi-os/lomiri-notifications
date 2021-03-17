@@ -1,29 +1,29 @@
-Source: unity-notifications
+Source: lomiri-notifications
 Section: libs
 Priority: optional
-Maintainer: Ubuntu Core Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Maintainer: UBports Developers <dev@ubports.com>
 Build-Depends: debhelper (>= 9~),
                cmake,
                pkg-config,
                qtdeclarative5-dev,
                qtbase5-dev-tools,
-               libunity-api-dev (>= 7.80.8),
+               liblomiri-api-dev (>= 0.1.1),
                libqtdbustest1-dev,
 # For Qml tests
+               qml-module-qtquick2,
+               qml-module-qttest,
                qtchooser,
                qt5-default,
                qtdeclarative5-dev-tools,
-               qtdeclarative5-test-plugin,
-               qtdeclarative5-qtquick2-plugin,
 Standards-Version: 3.9.4
 
-Package: qtdeclarative5-unity-notifications-plugin
-Provides: unity-notifications-impl,
-          unity-notifications-impl-3
+Package: qml-module-lomiri-notifications
+Provides: lomiri-notifications-impl,
+          lomiri-notifications-impl-3
 Architecture: any
 Multi-Arch: same
 Pre-Depends: ${misc:Pre-Depends}
 Depends: ${shlibs:Depends},
          ${misc:Depends},
-Description: Unity Notifications - shared library
+Description: Lomiri Notifications - shared library
  This package provides an interface and implementation of desktop notifications.

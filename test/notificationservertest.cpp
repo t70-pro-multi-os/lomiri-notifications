@@ -327,8 +327,8 @@ void testGetServerInformation() {
     QString vendor, version, specVersion;
     QString name = notificationsInterface->GetServerInformation(vendor, version, specVersion);
 
-    QCOMPARE(name, QString("Unity notification server"));
-    QCOMPARE(vendor, QString("Canonical Ltd"));
+    QCOMPARE(name, QString("Lomiri notification server"));
+    QCOMPARE(vendor, QString("UBports Foundation"));
     QCOMPARE(version, QString("1.2"));
     QCOMPARE(specVersion, QString("1.1"));
 }

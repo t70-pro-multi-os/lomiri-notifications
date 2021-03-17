@@ -1,4 +1,4 @@
-pkg_check_modules(NOTIFICATIONS_API REQUIRED unity-shell-notifications=3)
+pkg_check_modules(NOTIFICATIONS_API REQUIRED lomiri-shell-notifications=3)
 
 set(CORE_SRCS
 ActionModel.cpp
@@ -13,7 +13,7 @@ NotificationServer.cpp
 ../include/NotificationServer.h
 NotificationClient.cpp
 ../include/NotificationClient.h
-${NOTIFICATIONS_API_INCLUDEDIR}/unity/shell/notifications/ModelInterface.h
+${NOTIFICATIONS_API_INCLUDEDIR}/lomiri/shell/notifications/ModelInterface.h
 )
 
 set_source_files_properties(
@@ -75,22 +75,22 @@ target_link_libraries(
 
 qt5_use_modules(notifybackend Widgets DBus Qml)
 
-execute_process(COMMAND ${PKG_CONFIG_EXECUTABLE} --variable=plugindir_suffix unity-shell-api OUTPUT_VARIABLE SHELL_INSTALL_QML OUTPUT_STRIP_TRAILING_WHITESPACE)
+execute_process(COMMAND ${PKG_CONFIG_EXECUTABLE} --variable=plugindir_suffix lomiri-shell-api OUTPUT_VARIABLE SHELL_INSTALL_QML OUTPUT_STRIP_TRAILING_WHITESPACE)
 if(SHELL_INSTALL_QML STREQUAL "")
     message(FATAL_ERROR "Could not determine plugin installation dir.")
 endif()
  
-execute_process(COMMAND ${PKG_CONFIG_EXECUTABLE} --variable=plugindir unity-shell-api OUTPUT_VARIABLE SHELL_PLUGINDIR OUTPUT_STRIP_TRAILING_WHITESPACE)
+execute_process(COMMAND ${PKG_CONFIG_EXECUTABLE} --variable=plugindir lomiri-shell-api OUTPUT_VARIABLE SHELL_PLUGINDIR OUTPUT_STRIP_TRAILING_WHITESPACE)
 if(SHELL_PLUGINDIR STREQUAL "")
     message(FATAL_ERROR "Could not determine plugin import dir.")
 endif()
 
 install(
   TARGETS notifyplugin notifyclientplugin
-  ARCHIVE DESTINATION ${SHELL_PLUGINDIR}/Unity/Notifications
-  LIBRARY DESTINATION ${SHELL_PLUGINDIR}/Unity/Notifications
+  ARCHIVE DESTINATION ${SHELL_PLUGINDIR}/Lomiri/Notifications
+  LIBRARY DESTINATION ${SHELL_PLUGINDIR}/Lomiri/Notifications
 )
 
 install(FILES qmldir
-  DESTINATION ${SHELL_INSTALL_QML}/Unity/Notifications
+  DESTINATION ${SHELL_INSTALL_QML}/Lomiri/Notifications
 )

@@ -232,7 +232,7 @@ void TestNotifications::testTextFilter_data() {
     QTest::addColumn<QString>("string");
     QTest::addColumn<QString>("result");
 
-    QTest::newRow("URL") << "<a href=\"http://www.ubuntu.com/\">Ubuntu</a>" <<         "Ubuntu";
+    QTest::newRow("URL") << "<a href=\"https://www.ubports.com/\">UBports Foundation</a>" <<         "UBports Foundation";
     QTest::newRow("as is") << "Don't rock the boat" <<                                 "Don't rock the boat";
     QTest::newRow("img") << "<img src=\"foobar.png\" />Nothing to see" <<              "Nothing to see";
     QTest::newRow("italic") << "<i>Not italic</i>" <<                                  "Not italic";

@@ -37,7 +37,7 @@ NotificationClient::~NotificationClient() {
 NotificationID NotificationClient::sendNotification(Notification::Type ntype, Notification::Urgency urg, const QString &summary, const QString &body) {
     QString app_name("client test");
     unsigned int replaces_id = 0;
-    QString app_icon("/usr/share/icons/unity-icon-theme/search/16/search_field.png");
+    QString app_icon;
     QStringList actions;
     QMap<QString, QVariant> hints;
     hints["urgency"] = (char)urg;

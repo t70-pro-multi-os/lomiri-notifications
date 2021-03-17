@@ -319,10 +319,10 @@ void NotificationServer::forceCloseNotification (unsigned int id) {
 
 
 QString NotificationServer::GetServerInformation (QString &vendor, QString &version, QString &specVersion) const {
-    vendor = "Canonical Ltd";
+    vendor = "UBports Foundation";
     version = "1.2";
     specVersion = "1.1";
-    return "Unity notification server";
+    return "Lomiri notification server";
 }
 
 void NotificationServer::onDataChanged(unsigned int id) {

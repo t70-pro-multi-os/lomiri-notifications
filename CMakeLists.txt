@@ -45,7 +45,7 @@ add_subdirectory(include)
 add_subdirectory(src)
 add_subdirectory(tools)
 
-# Disabled this until trunks of both Unity and notifications
+# Disabled this until trunks of both Lomiri and notifications
 # have been updated to work together.
 
 ##find_program(qmltestrunner_exe qmltestrunner)
