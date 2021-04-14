@@ -1,8 +1,8 @@
-lomiri-notifications (1.2.0) UNRELEASED; urgency=medium
+lomiri-notifications (1.2.0) focal; urgency=medium
 
-  * Rename to lomiri-notifications.
+  * Release version 1.2.0.
 
- -- Rodney Dawes <dobey@ubports.com>  Tue, 16 Mar 2021 17:55:50 -0400
+ -- Rodney Dawes <dobey@ubports.com>  Wed, 14 Apr 2021 13:57:57 -0400
 
 unity-notifications (0.1.4+ubports) xenial; urgency=medium
 
