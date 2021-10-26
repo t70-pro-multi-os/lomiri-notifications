@@ -65,9 +65,9 @@ def pushNotification (title, body, icon):
     n.add_action ("view", "View", action_view);
 
     # indicate to the notification-daemon, that we want to use snap-decisions
-    n.set_hint_string ("x-canonical-snap-decisions", "true");
-    n.set_hint_string ("x-canonical-non-shaped-icon", "true");
-    n.set_hint_string ("x-canonical-private-affirmative-tint", "true");
+    n.set_hint_string ("x-lomiri-snap-decisions", "true");
+    n.set_hint_string ("x-lomiri-non-shaped-icon", "true");
+    n.set_hint_string ("x-lomiri-private-affirmative-tint", "true");
 
     n.show ()
     return n
@@ -83,9 +83,9 @@ if __name__ == '__main__':
     example.printCaps ()
 
     # be nice and check for required capabilities
-    if not example.capabilities['x-canonical-snap-decisions'] \
-        and example.capabilities['x-canonical-non-shaped-icon'] \
-        and example.capabilities['x-canonical-private-affirmative-tint']:
+    if not example.capabilities['x-lomiri-snap-decisions'] \
+        and example.capabilities['x-lomiri-non-shaped-icon'] \
+        and example.capabilities['x-lomiri-private-affirmative-tint']:
         sys.exit (2)
 
     loop = gobject.MainLoop ()

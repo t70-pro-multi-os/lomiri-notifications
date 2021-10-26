@@ -93,14 +93,14 @@ def pushNotification (title, body, icon):
     n.add_action ("action_decline_6", "edit:Send SMS...", action_decline_6);
 
     # indicate to the notification-daemon, that we want to use snap-decisions
-    n.set_hint_string ("x-canonical-snap-decisions", "true");
+    n.set_hint_string ("x-lomiri-snap-decisions", "true");
     n.set_hint_string ("x-canonical-snap-decisions-swipe", "true");
     n.set_hint_string ("x-canonical-secondary-icon", "incoming-call");
 
     # set the button-tint hint so that the right/positive button is tinted and
     # not using the stock clear-color
-    n.set_hint_string ("x-canonical-private-affirmative-tint", "true");
-    n.set_hint_string ("x-canonical-private-rejection-tint", "true");
+    n.set_hint_string ("x-lomiri-private-affirmative-tint", "true");
+    n.set_hint_string ("x-lomiri-private-rejection-tint", "true");
     n.set_urgency (pynotify.URGENCY_CRITICAL)
 
     n.show ()
@@ -121,7 +121,7 @@ if __name__ == '__main__':
     example.printCaps ()
 
     # be nice and check for required capabilities
-    if not example.capabilities['x-canonical-private-affirmative-tint'] and not example.capabilities['x-canonical-private-rejection-tint'] and not example.capabilities['x-canonical-snap-decisions']:
+    if not example.capabilities['x-lomiri-private-affirmative-tint'] and not example.capabilities['x-lomiri-private-rejection-tint'] and not example.capabilities['x-lomiri-snap-decisions']:
         sys.exit (2)
 
     loop = gobject.MainLoop ()

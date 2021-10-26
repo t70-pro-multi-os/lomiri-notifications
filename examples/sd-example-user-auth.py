@@ -132,11 +132,11 @@ def pushNotification (title, body, icon):
     n.set_hint ("x-canonical-private-menu-model", menu_model_paths.end ());
 
     # indicate to the notification-daemon, that we want to use snap-decisions
-    n.set_hint ("x-canonical-snap-decisions", GLib.Variant.new_string("true"));
-    n.set_hint ("x-canonical-snap-decisions-timeout", GLib.Variant.new_int32 (90000));
-    n.set_hint ("x-canonical-private-affirmative-tint", GLib.Variant.new_string("true"));
-    n.set_hint ("x-canonical-private-rejection-tint", GLib.Variant.new_string("true"));
-    n.set_hint ("x-canonical-non-shaped-icon", GLib.Variant.new_string("true"));
+    n.set_hint ("x-lomiri-snap-decisions", GLib.Variant.new_string("true"));
+    n.set_hint ("x-lomiri-snap-decisions-timeout", GLib.Variant.new_int32 (90000));
+    n.set_hint ("x-lomiri-private-affirmative-tint", GLib.Variant.new_string("true"));
+    n.set_hint ("x-lomiri-private-rejection-tint", GLib.Variant.new_string("true"));
+    n.set_hint ("x-lomiri-non-shaped-icon", GLib.Variant.new_string("true"));
 
     Gio.bus_own_name(Gio.BusType.SESSION, APPLICATION_ID, 0, bus_acquired, None, None)
 

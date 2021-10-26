@@ -46,7 +46,7 @@ def pushNotification (icon, value):
     n = pynotify.Notification ("Interactive notification",
                    "Click this notification to trigger the attached action.",
                    icon);
-    n.set_hint_string ("x-canonical-switch-to-application", value);
+    n.set_hint_string ("x-lomiri-switch-to-application", value);
     n.set_hint_string ("x-canonical-secondary-icon", "message");
         n.add_action ("action_id", "dummy", action_callback);
         return n

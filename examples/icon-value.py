@@ -41,7 +41,7 @@ def pushNotification (icon, value):
                                icon);
     n.set_hint_int32 ("value", value);
     n.set_hint_string ("x-canonical-private-synchronous", "true");
-    n.set_hint_string ("x-canonical-non-shaped-icon", "true");
+    n.set_hint_string ("x-lomiri-non-shaped-icon", "true");
     n.show ()
     return n
 
@@ -55,7 +55,7 @@ def updateNotification (n, icon, value):
     if value > 75:
         n.set_hint_string ("x-canonical-value-bar-tint", "true");
     n.set_hint_string ("x-canonical-private-synchronous", "true");
-    n.set_hint_string ("x-canonical-non-shaped-icon", "true");
+    n.set_hint_string ("x-lomiri-non-shaped-icon", "true");
     n.show ()
 
 if __name__ == '__main__':
@@ -70,7 +70,7 @@ if __name__ == '__main__':
 
     # try the icon-value case
     if example.capabilities['x-canonical-private-synchronous'] and \
-        example.capabilities['x-canonical-non-shaped-icon'] and \
+        example.capabilities['x-lomiri-non-shaped-icon'] and \
         example.capabilities['value'] and \
         example.capabilities['x-canonical-value-bar-tint']:
         n = pushNotification ("audio-volume-muted", 0);
@@ -97,4 +97,4 @@ if __name__ == '__main__':
         time.sleep (1)
 
     else:
-        print "The daemon does not support the x-canonical-private-icon-only, x-canonical-non-shaped-icon, value and value-hint hints!"
+        print "The daemon does not support the x-canonical-private-icon-only, x-lomiri-non-shaped-icon, value and value-hint hints!"

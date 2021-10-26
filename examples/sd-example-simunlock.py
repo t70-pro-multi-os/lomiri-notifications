@@ -108,7 +108,7 @@ def pushNotification (title, body, icon):
     simNotification.set_hint ("x-canonical-private-menu-model", menu_model_paths.end ());
 
     # indicate to the notification-daemon, that we want to use snap-decisions
-    simNotification.set_hint_string ("x-canonical-snap-decisions", "true");
+    simNotification.set_hint_string ("x-lomiri-snap-decisions", "true");
     simNotification.set_hint_string ("x-canonical-private-button-tint", "true");
 
     Gio.bus_own_name(Gio.BusType.SESSION, APPLICATION_ID, 0, bus_acquired, None, None)
