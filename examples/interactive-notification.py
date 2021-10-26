@@ -4,7 +4,7 @@
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
 ##      10        20        30        40        50        60        70        80
 ##
-## Info: 
+## Info:
 ##    Example of how to use libnotify correctly
 ##
 ## Run:
@@ -37,33 +37,33 @@ import gobject
 import example
 
 def action_callback (notification, action):
-	if action == "action_id":
-		print "Triggering action"
-	else:
-		print "That should not have happened (action_id)!"
+    if action == "action_id":
+        print "Triggering action"
+    else:
+        print "That should not have happened (action_id)!"
 
 def pushNotification (icon, value):
-	n = pynotify.Notification ("Interactive notification",
-				   "Click this notification to trigger the attached action.",
-				   icon);
-	n.set_hint_string ("x-canonical-switch-to-application", value);
-	n.set_hint_string ("x-canonical-secondary-icon", "message");
+    n = pynotify.Notification ("Interactive notification",
+                   "Click this notification to trigger the attached action.",
+                   icon);
+    n.set_hint_string ("x-canonical-switch-to-application", value);
+    n.set_hint_string ("x-canonical-secondary-icon", "message");
         n.add_action ("action_id", "dummy", action_callback);
         return n
 
 if __name__ == '__main__':
-	if not pynotify.init ("interactive-notification"):
-		sys.exit (1)
+    if not pynotify.init ("interactive-notification"):
+        sys.exit (1)
 
-	# call this so we can savely use capabilities dictionary later
-	example.initCaps ()
+    # call this so we can savely use capabilities dictionary later
+    example.initCaps ()
 
-	# show what's supported
-	example.printCaps ()
+    # show what's supported
+    example.printCaps ()
 
-	# try the icon-summary-body case
+    # try the icon-summary-body case
         loop = gobject.MainLoop ()
-	n = pushNotification (os.getcwd() + "/assets/avatar4.jpg", "true")
+    n = pushNotification (os.getcwd() + "/assets/avatar4.jpg", "true")
         n.connect ("closed", example.closedHandler, loop)
-	n.show ()
+    n.show ()
         loop.run ()
