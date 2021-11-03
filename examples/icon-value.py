@@ -53,7 +53,7 @@ def updateNotification (n, icon, value):
     n.set_hint_int32 ("value", value);
 
     if value > 75:
-        n.set_hint_string ("x-canonical-value-bar-tint", "true");
+        n.set_hint_string ("x-lomiri-value-bar-tint", "true");
     n.set_hint_string ("x-canonical-private-synchronous", "true");
     n.set_hint_string ("x-lomiri-non-shaped-icon", "true");
     n.show ()
@@ -72,7 +72,7 @@ if __name__ == '__main__':
     if example.capabilities['x-canonical-private-synchronous'] and \
         example.capabilities['x-lomiri-non-shaped-icon'] and \
         example.capabilities['value'] and \
-        example.capabilities['x-canonical-value-bar-tint']:
+        example.capabilities['x-lomiri-value-bar-tint']:
         n = pushNotification ("audio-volume-muted", 0);
         time.sleep (1)
         updateNotification (n, "audio-volume-low", 25);
