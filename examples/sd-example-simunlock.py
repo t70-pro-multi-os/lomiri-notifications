@@ -40,94 +40,94 @@ SIM_UNLOCK_MENU_PATH = '/com/canonical/indicator/network/example/unlocksim'
 SIM_UNLOCK_ACTION_PATH = '/com/canonical/indicator/network/example/unlocksim'
 
 def quit_callback(notification, loop):
-	global connection
-	global exported_action_group_id
-	global exported_menu_model_id
+    global connection
+    global exported_action_group_id
+    global exported_menu_model_id
 
-	connection.unexport_action_group (exported_action_group_id)
-	connection.unexport_menu_model (exported_menu_model_id)
+    connection.unexport_action_group (exported_action_group_id)
+    connection.unexport_menu_model (exported_menu_model_id)
 
-	loop.quit()
+    loop.quit()
 
 def activate (action, variant):
-	global n
+    global n
 
-	if not variant.get_boolean():
-		print "Cancel"
-		n.close()
+    if not variant.get_boolean():
+        print "Cancel"
+        n.close()
 
 def simpin_changed (action, variant):
-	global n
-	pin = variant.get_string();
-	print "PIN entered: " + pin
-	n.close()
+    global n
+    pin = variant.get_string();
+    print "PIN entered: " + pin
+    n.close()
 
 def bus_acquired(bus, name):
-	# menu
-	unlock_menu = Gio.Menu();
-	pin_unlock = Gio.MenuItem.new ("", "notifications.simunlock");
-	pin_unlock.set_attribute_value ("x-canonical-type", GLib.Variant.new_string("com.canonical.snapdecision.pinlock"));
-	unlock_menu.append_item (pin_unlock);
+    # menu
+    unlock_menu = Gio.Menu();
+    pin_unlock = Gio.MenuItem.new ("", "notifications.simunlock");
+    pin_unlock.set_attribute_value ("x-canonical-type", GLib.Variant.new_string("com.canonical.snapdecision.pinlock"));
+    unlock_menu.append_item (pin_unlock);
 
-	# actions
-	unlock_actions = Gio.SimpleActionGroup.new();
-	action = Gio.SimpleAction.new_stateful("simunlock", GLib.VariantType.new("b"), GLib.Variant.new_string(""));
-	action.connect ("change-state", simpin_changed);
-	action.connect ("activate", activate)
-	unlock_actions.insert (action);
+    # actions
+    unlock_actions = Gio.SimpleActionGroup.new();
+    action = Gio.SimpleAction.new_stateful("simunlock", GLib.VariantType.new("b"), GLib.Variant.new_string(""));
+    action.connect ("change-state", simpin_changed);
+    action.connect ("activate", activate)
+    unlock_actions.insert (action);
 
-	global connection
-	connection = bus
+    global connection
+    connection = bus
 
-	global exported_action_group_id
-	exported_action_group_id = connection.export_action_group(SIM_UNLOCK_ACTION_PATH, unlock_actions)
+    global exported_action_group_id
+    exported_action_group_id = connection.export_action_group(SIM_UNLOCK_ACTION_PATH, unlock_actions)
 
-	global exported_menu_model_id
-	exported_menu_model_id = connection.export_menu_model(SIM_UNLOCK_MENU_PATH, unlock_menu)
+    global exported_menu_model_id
+    exported_menu_model_id = connection.export_menu_model(SIM_UNLOCK_MENU_PATH, unlock_menu)
 
 def pushNotification (title, body, icon):
-	simNotification = Notify.Notification.new(title, body, icon);
+    simNotification = Notify.Notification.new(title, body, icon);
 
-	# create the menu-model
-	menu_model_actions = GLib.VariantBuilder.new (GLib.VariantType.new ("a{sv}"));
-	entry = GLib.Variant.new_dict_entry(GLib.Variant.new_string("notifications"),
-			GLib.Variant.new_variant(GLib.Variant.new_string(SIM_UNLOCK_ACTION_PATH)));
-	menu_model_actions.add_value (entry);
+    # create the menu-model
+    menu_model_actions = GLib.VariantBuilder.new (GLib.VariantType.new ("a{sv}"));
+    entry = GLib.Variant.new_dict_entry(GLib.Variant.new_string("notifications"),
+            GLib.Variant.new_variant(GLib.Variant.new_string(SIM_UNLOCK_ACTION_PATH)));
+    menu_model_actions.add_value (entry);
 
-	menu_model_paths = GLib.VariantBuilder.new (GLib.VariantType.new ("a{sv}"));
-	entry = GLib.Variant.new_dict_entry(GLib.Variant.new_string("busName"),
-			GLib.Variant.new_variant(GLib.Variant.new_string(APPLICATION_ID)));
-	menu_model_paths.add_value (entry);
-	entry = GLib.Variant.new_dict_entry(GLib.Variant.new_string("menuPath"),
-			GLib.Variant.new_variant(GLib.Variant.new_string(SIM_UNLOCK_MENU_PATH)));
-	menu_model_paths.add_value (entry);
-	entry = GLib.Variant.new_dict_entry(GLib.Variant.new_string("actions"),
-			GLib.Variant.new_variant(menu_model_actions.end()));
-	menu_model_paths.add_value (entry);
+    menu_model_paths = GLib.VariantBuilder.new (GLib.VariantType.new ("a{sv}"));
+    entry = GLib.Variant.new_dict_entry(GLib.Variant.new_string("busName"),
+            GLib.Variant.new_variant(GLib.Variant.new_string(APPLICATION_ID)));
+    menu_model_paths.add_value (entry);
+    entry = GLib.Variant.new_dict_entry(GLib.Variant.new_string("menuPath"),
+            GLib.Variant.new_variant(GLib.Variant.new_string(SIM_UNLOCK_MENU_PATH)));
+    menu_model_paths.add_value (entry);
+    entry = GLib.Variant.new_dict_entry(GLib.Variant.new_string("actions"),
+            GLib.Variant.new_variant(menu_model_actions.end()));
+    menu_model_paths.add_value (entry);
 
-	simNotification.set_hint ("x-canonical-private-menu-model", menu_model_paths.end ());
+    simNotification.set_hint ("x-canonical-private-menu-model", menu_model_paths.end ());
 
-	# indicate to the notification-daemon, that we want to use snap-decisions
-	simNotification.set_hint_string ("x-canonical-snap-decisions", "true");
-	simNotification.set_hint_string ("x-canonical-private-button-tint", "true");
+    # indicate to the notification-daemon, that we want to use snap-decisions
+    simNotification.set_hint_string ("x-lomiri-snap-decisions", "true");
+    simNotification.set_hint_string ("x-canonical-private-button-tint", "true");
 
-	Gio.bus_own_name(Gio.BusType.SESSION, APPLICATION_ID, 0, bus_acquired, None, None)
+    Gio.bus_own_name(Gio.BusType.SESSION, APPLICATION_ID, 0, bus_acquired, None, None)
 
-	return simNotification
+    return simNotification
 
 if __name__ == '__main__':
-	if not Notify.init("sd-example-simunlock"):
-		sys.exit (1)
+    if not Notify.init("sd-example-simunlock"):
+        sys.exit (1)
 
-	connection = None
-	exported_menu_model_id = 0
-	exported_action_group_id = 0
-	pin = "0000"
+    connection = None
+    exported_menu_model_id = 0
+    exported_action_group_id = 0
+    pin = "0000"
 
-	loop = GLib.MainLoop()
-	global n
-	n = pushNotification ("", "", "")
-	n.connect('closed', quit_callback, loop)
-	n.show ()
+    loop = GLib.MainLoop()
+    global n
+    n = pushNotification ("", "", "")
+    n.connect('closed', quit_callback, loop)
+    n.show ()
 
-	loop.run()
+    loop.run()

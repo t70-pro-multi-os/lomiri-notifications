@@ -4,7 +4,7 @@
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
 ##      10        20        30        40        50        60        70        80
 ##
-## Info: 
+## Info:
 ##    Example of how to use libnotify correctly
 ##
 ## Run:
@@ -37,23 +37,23 @@ import gobject
 import example
 
 if __name__ == '__main__':
-	if not pynotify.init ("icon-summary"):
-		sys.exit (1)
+    if not pynotify.init ("icon-summary"):
+        sys.exit (1)
 
-	# call this so we can savely use capabilities dictionary later
-	example.initCaps ()
+    # call this so we can savely use capabilities dictionary later
+    example.initCaps ()
 
-	# show what's supported
-	example.printCaps ()
+    # show what's supported
+    example.printCaps ()
 
-	loop = gobject.MainLoop ()
+    loop = gobject.MainLoop ()
 
-	# try the icon-summary case
-	n = pynotify.Notification ("Upload of image completed",
-				   "",
-				   os.getcwd() + "/assets/icon_facebook.png")
-        n.set_hint_string ("x-canonical-non-shaped-icon", "true")
+    # try the icon-summary case
+    n = pynotify.Notification ("Upload of image completed",
+                   "",
+                   os.getcwd() + "/assets/icon_facebook.png")
+        n.set_hint_string ("x-lomiri-non-shaped-icon", "true")
 
-	n.show ()
-	n.connect ("closed", example.closedHandler, loop)
-	loop.run ()
+    n.show ()
+    n.connect ("closed", example.closedHandler, loop)
+    loop.run ()

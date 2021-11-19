@@ -4,7 +4,7 @@
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
 ##      10        20        30        40        50        60        70        80
 ##
-## Info: 
+## Info:
 ##    Example of how to use libnotify correctly
 ##
 ## Run:
@@ -38,51 +38,51 @@ import gobject
 import example
 
 def action_snooze (notification, action):
-	if action == "snooze":
-		print "You want to snooze some more you lazy bastard!"
-	else:
-		print "That should not have happened (action_snooze)!"
+    if action == "snooze":
+        print "You want to snooze some more you lazy bastard!"
+    else:
+        print "That should not have happened (action_snooze)!"
 
 def action_ok (notification, action):
-	if action == "ok":
-		print "Getting up is the right thing to do... good for you!"
-	else:
-		print "That should not have happened (action_ok)!"
+    if action == "ok":
+        print "Getting up is the right thing to do... good for you!"
+    else:
+        print "That should not have happened (action_ok)!"
 
 def pushNotification (title, body, icon):
-	n = pynotify.Notification (title, body, icon);
+    n = pynotify.Notification (title, body, icon);
 
-	# NOTE: the order in which actions are added is important... positive
-	# always comes first!
-	n.add_action ("ok",     "Ok",     action_ok);
-	n.add_action ("snooze", "Snooze", action_snooze);
+    # NOTE: the order in which actions are added is important... positive
+    # always comes first!
+    n.add_action ("ok",     "Ok",     action_ok);
+    n.add_action ("snooze", "Snooze", action_snooze);
 
-	# indicate to the notification-daemon, that we want to use snap-decisions
-	n.set_hint_string ("x-canonical-snap-decisions", "true");
-	n.set_hint_string ("x-canonical-non-shaped-icon", "true");
-	n.set_hint_string ("x-canonical-private-affirmative-tint", "true");
+    # indicate to the notification-daemon, that we want to use snap-decisions
+    n.set_hint_string ("x-lomiri-snap-decisions", "true");
+    n.set_hint_string ("x-lomiri-non-shaped-icon", "true");
+    n.set_hint_string ("x-lomiri-private-affirmative-tint", "true");
 
-	n.show ()
-	return n
+    n.show ()
+    return n
 
 if __name__ == '__main__':
-	if not pynotify.init ("sd-example-morning-alarm"):
-		sys.exit (1)
+    if not pynotify.init ("sd-example-morning-alarm"):
+        sys.exit (1)
 
-	# call this so we can savely use capabilities dictionary later
-	example.initCaps ()
+    # call this so we can savely use capabilities dictionary later
+    example.initCaps ()
 
-	# show what's supported
-	example.printCaps ()
+    # show what's supported
+    example.printCaps ()
 
-	# be nice and check for required capabilities
-	if not example.capabilities['x-canonical-snap-decisions']:
-		sys.exit (2)
+    # be nice and check for required capabilities
+    if not example.capabilities['x-lomiri-snap-decisions']:
+        sys.exit (2)
 
-	loop = gobject.MainLoop ()
-	n = pushNotification ("Morning alarm",
+    loop = gobject.MainLoop ()
+    n = pushNotification ("Morning alarm",
                           "It's 6:30... time to get up!",
                           "alarm-clock")
-	n.connect ("closed", example.closedHandler, loop)
-	
-	loop.run ()
+    n.connect ("closed", example.closedHandler, loop)
+
+    loop.run ()
