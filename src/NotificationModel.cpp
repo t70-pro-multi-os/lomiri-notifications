@@ -469,7 +469,7 @@ void NotificationModel::insertSnap(const QSharedPointer<Notification> &n) {
         if(!replaced) {
             p->snapQueue.push_back(n);
         }
-        qStableSort(p->snapQueue.begin(), p->snapQueue.end(), notificationCompare);
+        std::stable_sort(p->snapQueue.begin(), p->snapQueue.end(), notificationCompare);
         Q_EMIT queueSizeChanged(queued());
     } else {
         bool inserted = false;
