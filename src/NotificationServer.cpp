@@ -163,6 +163,11 @@ QSharedPointer<Notification> NotificationServer::buildNotification(NotificationI
         expireTimeout = 5000;
     }
 
+    // critical notifications should have infinite timeout
+    if (urg == Notification::Urgency::Critical) {
+        expireTimeout = -1;
+    }
+
     QSharedPointer<Notification> n(new Notification(id, expireTimeout, urg, ntype, this), &QObject::deleteLater);
     connect(n.data(), SIGNAL(dataChanged(unsigned int)), this, SLOT(onDataChanged(unsigned int)));
     connect(n.data(), SIGNAL(completed(unsigned int)), this, SLOT(onCompleted(unsigned int)));
