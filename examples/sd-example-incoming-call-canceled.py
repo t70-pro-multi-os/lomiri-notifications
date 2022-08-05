@@ -94,8 +94,8 @@ def pushNotification (title, body, icon):
 
     # indicate to the notification-daemon, that we want to use snap-decisions
     n.set_hint_string ("x-lomiri-snap-decisions", "true");
-    n.set_hint_string ("x-canonical-snap-decisions-swipe", "true");
-    n.set_hint_string ("x-canonical-secondary-icon", "incoming-call");
+    n.set_hint_string ("x-lomiri-snap-decisions-swipe", "true");
+    n.set_hint_string ("x-lomiri-secondary-icon", "incoming-call");
 
     # set the button-tint hint so that the right/positive button is tinted and
     # not using the stock clear-color

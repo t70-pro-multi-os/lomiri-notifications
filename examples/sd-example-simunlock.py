@@ -66,7 +66,7 @@ def bus_acquired(bus, name):
     # menu
     unlock_menu = Gio.Menu();
     pin_unlock = Gio.MenuItem.new ("", "notifications.simunlock");
-    pin_unlock.set_attribute_value ("x-canonical-type", GLib.Variant.new_string("com.canonical.snapdecision.pinlock"));
+    pin_unlock.set_attribute_value ("x-lomiri-type", GLib.Variant.new_string("com.canonical.snapdecision.pinlock"));
     unlock_menu.append_item (pin_unlock);
 
     # actions
@@ -105,11 +105,11 @@ def pushNotification (title, body, icon):
             GLib.Variant.new_variant(menu_model_actions.end()));
     menu_model_paths.add_value (entry);
 
-    simNotification.set_hint ("x-canonical-private-menu-model", menu_model_paths.end ());
+    simNotification.set_hint ("x-lomiri-private-menu-model", menu_model_paths.end ());
 
     # indicate to the notification-daemon, that we want to use snap-decisions
     simNotification.set_hint_string ("x-lomiri-snap-decisions", "true");
-    simNotification.set_hint_string ("x-canonical-private-button-tint", "true");
+    simNotification.set_hint_string ("x-lomiri-private-button-tint", "true");
 
     Gio.bus_own_name(Gio.BusType.SESSION, APPLICATION_ID, 0, bus_acquired, None, None)
 

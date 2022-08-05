@@ -40,7 +40,7 @@ def pushNotification (icon, value):
                                "",      # this needs to be empty!
                                icon);
     n.set_hint_int32 ("value", value);
-    n.set_hint_string ("x-canonical-private-synchronous", "true");
+    n.set_hint_string ("x-lomiri-private-synchronous", "true");
     n.set_hint_string ("x-lomiri-non-shaped-icon", "true");
     n.show ()
     return n
@@ -54,7 +54,7 @@ def updateNotification (n, icon, value):
 
     if value > 75:
         n.set_hint_string ("x-lomiri-value-bar-tint", "true");
-    n.set_hint_string ("x-canonical-private-synchronous", "true");
+    n.set_hint_string ("x-lomiri-private-synchronous", "true");
     n.set_hint_string ("x-lomiri-non-shaped-icon", "true");
     n.show ()
 
@@ -69,7 +69,7 @@ if __name__ == '__main__':
     example.printCaps ()
 
     # try the icon-value case
-    if example.capabilities['x-canonical-private-synchronous'] and \
+    if example.capabilities['x-lomiri-private-synchronous'] and \
         example.capabilities['x-lomiri-non-shaped-icon'] and \
         example.capabilities['value'] and \
         example.capabilities['x-lomiri-value-bar-tint']:
@@ -97,4 +97,4 @@ if __name__ == '__main__':
         time.sleep (1)
 
     else:
-        print "The daemon does not support the x-canonical-private-icon-only, x-lomiri-non-shaped-icon, value and value-hint hints!"
+        print "The daemon does not support the x-lomiri-private-icon-only, x-lomiri-non-shaped-icon, value and value-hint hints!"

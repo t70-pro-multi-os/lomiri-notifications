@@ -39,8 +39,8 @@ import example
 
 def pushNotification (title, body, icon, secondaryIcon):
 	n = pynotify.Notification (title, body, icon);
-	n.set_hint_string ("x-canonical-append", "true");
-	n.set_hint_string ("x-canonical-secondary-icon", secondaryIcon);
+	n.set_hint_string ("x-lomiri-append", "true");
+	n.set_hint_string ("x-lomiri-secondary-icon", secondaryIcon);
 	n.show ()
 	time.sleep (3) # simulate a user typing
 
@@ -55,11 +55,11 @@ if __name__ == '__main__':
 	example.printCaps ()
 
 	# be nice and check for required capabilities
-	if not example.capabilities['x-canonical-append']:
+	if not example.capabilities['x-lomiri-append']:
 		sys.exit (2)
 
 	# try the append-hint 
-	if example.capabilities['x-canonical-append']:
+	if example.capabilities['x-lomiri-append']:
 		pushNotification ("Cole Raby",
 				  "Hey Bro Coly!",
 				  os.getcwd() + "/assets/avatar1.jpg",
@@ -102,5 +102,5 @@ if __name__ == '__main__':
 				  os.getcwd() + "/assets/icon_facebook.png")
 
 	else:
-		print "The daemon does not support the x-canonical-append hint!"
+		print "The daemon does not support the x-lomiri-append hint!"
 

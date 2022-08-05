@@ -40,7 +40,7 @@ def pushNotification (icon, value):
 				   "",           # this needs to be empty!
 				   icon);
 	n.set_hint_int32 ("value", value);
-	n.set_hint_string ("x-canonical-private-synchronous", "true");
+	n.set_hint_string ("x-lomiri-private-synchronous", "true");
 	n.show ()
 	time.sleep (1)
 
@@ -55,7 +55,7 @@ if __name__ == '__main__':
 	example.printCaps ()
 
 	# try the icon-value case
-	if example.capabilities['x-canonical-private-icon-only']:
+	if example.capabilities['x-lomiri-private-icon-only']:
 		pushNotification ("notification-keyboard-brightness-low", 25);
 
 		pushNotification ("notification-keyboard-brightness-medium", 50);
@@ -78,5 +78,5 @@ if __name__ == '__main__':
 		# trigger "undershoot"-effect
 		pushNotification ("notification-keyboard-brightness-off", -1);
 	else:
-		print "The daemon does not support the x-canonical-private-icon-only hint!"
+		print "The daemon does not support the x-lomiri-private-icon-only hint!"
 

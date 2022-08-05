@@ -46,12 +46,12 @@ if __name__ == '__main__':
 	example.printCaps ()
 
 	# try sync. icon-only
-	if example.capabilities['x-canonical-private-icon-only'] and example.capabilities['x-canonical-private-synchronous']:
+	if example.capabilities['x-lomiri-private-icon-only'] and example.capabilities['x-lomiri-private-synchronous']:
 		n = pynotify.Notification ("Eject", # for a11y-reasons put something meaningfull here
 					   "",
 					   "notification-device-eject")
-		n.set_hint_string ("x-canonical-private-icon-only", "true");
-		n.set_hint_string ("x-canonical-private-synchronous", "true");
+		n.set_hint_string ("x-lomiri-private-icon-only", "true");
+		n.set_hint_string ("x-lomiri-private-synchronous", "true");
 		n.show ()
 	else:
 		print "The daemon does not support sync. icon-only!"

@@ -54,7 +54,7 @@ if __name__ == '__main__':
                    "next weekend? Will you join me "
                    "and Anna?",
                    os.getcwd() + "/assets/avatar2-with-alpha.png")
-    n.set_hint_string ("x-canonical-secondary-icon", "message")
+    n.set_hint_string ("x-lomiri-secondary-icon", "message")
     n.set_hint_string ("x-lomiri-non-shaped-icon", "true")
     n.show ()
     n.connect ("closed", example.closedHandler, loop)

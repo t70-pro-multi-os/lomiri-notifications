@@ -304,6 +304,7 @@ void testGetCapabilities() {
         "image/svg+xml",
         VALUE_HINT,
         VALUE_TINT_HINT,
+        VALUE_TINT_COMPAT_HINT,
         URGENCY_HINT,
         SOUND_HINT,
         SUPPRESS_SOUND_HINT,
@@ -312,13 +313,20 @@ void testGetCapabilities() {
         AFFIRMATIVE_TINT_HINT,
         REJECTION_TINT_HINT,
         TRUNCATION_HINT,
+        TRUNCATION_COMPAT_HINT,
         SNAP_HINT,
+        SNAP_COMPAT_HINT,
         SECONDARY_ICON_HINT,
+        SECONDARY_ICON_COMPAT_HINT,
         NON_SHAPED_ICON_HINT,
+        NON_SHAPED_ICON_COMPAT_HINT,
         MENU_MODEL_HINT,
         INTERACTIVE_HINT,
+        INTERACTIVE_COMPAT_HINT,
         TIMEOUT_HINT,
-        SWIPE_HINT
+        TIMEOUT_COMPAT_HINT,
+        SWIPE_HINT,
+        SWIPE_COMPAT_HINT
     };
     QCOMPARE(capabilities, expected);
 }
