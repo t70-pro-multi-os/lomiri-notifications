@@ -76,7 +76,6 @@ QStringList NotificationServer::GetCapabilities() const {
     capabilities.push_back("image/svg+xml");
     capabilities.push_back(VALUE_HINT);
     capabilities.push_back(VALUE_TINT_HINT);
-    capabilities.push_back(VALUE_TINT_COMPAT_HINT);
     capabilities.push_back(URGENCY_HINT);
     capabilities.push_back(SOUND_HINT);
     capabilities.push_back(SUPPRESS_SOUND_HINT);
@@ -85,20 +84,23 @@ QStringList NotificationServer::GetCapabilities() const {
     capabilities.push_back(AFFIRMATIVE_TINT_HINT);
     capabilities.push_back(REJECTION_TINT_HINT);
     capabilities.push_back(TRUNCATION_HINT);
-    capabilities.push_back(TRUNCATION_COMPAT_HINT);
     capabilities.push_back(SNAP_HINT);
-    capabilities.push_back(SNAP_COMPAT_HINT);
     capabilities.push_back(SECONDARY_ICON_HINT);
-    capabilities.push_back(SECONDARY_ICON_COMPAT_HINT);
     capabilities.push_back(NON_SHAPED_ICON_HINT);
-    capabilities.push_back(NON_SHAPED_ICON_COMPAT_HINT);
     capabilities.push_back(MENU_MODEL_HINT);
     capabilities.push_back(INTERACTIVE_HINT);
-    capabilities.push_back(INTERACTIVE_COMPAT_HINT);
     capabilities.push_back(TIMEOUT_HINT);
-    capabilities.push_back(TIMEOUT_COMPAT_HINT);
     capabilities.push_back(SWIPE_HINT);
+#ifdef UBUNTU_HINT_COMPAT
+    capabilities.push_back(VALUE_TINT_COMPAT_HINT);
+    capabilities.push_back(TRUNCATION_COMPAT_HINT);
+    capabilities.push_back(SNAP_COMPAT_HINT);
+    capabilities.push_back(SECONDARY_ICON_COMPAT_HINT);
+    capabilities.push_back(NON_SHAPED_ICON_COMPAT_HINT);
+    capabilities.push_back(INTERACTIVE_COMPAT_HINT);
+    capabilities.push_back(TIMEOUT_COMPAT_HINT);
     capabilities.push_back(SWIPE_COMPAT_HINT);
+#endif // UBUNTU_HINT_COMPAT
 
     return capabilities;
 }
@@ -138,8 +140,16 @@ QSharedPointer<Notification> NotificationServer::buildNotification(NotificationI
     if(hints.find(SYNCH_HINT) != hints.end()) {
         expireTimeout = 3000;
         ntype = Notification::Type::Confirmation;
-    } else if (hints.find(SNAP_HINT) != hints.end() || hints.find(SNAP_COMPAT_HINT) != hints.end()) {
-        QVariant u = (hints.find(TIMEOUT_HINT) != hints.end()) ? hints[TIMEOUT_HINT] : hints[TIMEOUT_COMPAT_HINT];
+    } else if (hints.find(SNAP_HINT) != hints.end()
+#ifdef UBUNTU_HINT_COMPAT
+               || hints.find(SNAP_COMPAT_HINT) != hints.end()
+#endif // UBUNTU_HINT_COMPAT
+              ) {
+        QVariant u =
+#ifdef UBUNTU_HINT_COMPAT
+            (hints.find(TIMEOUT_HINT) == hints.end()) ?  hints[TIMEOUT_COMPAT_HINT] :
+#endif // UBUNTU_HINT_COMPAT
+            hints[TIMEOUT_HINT];
         if(!u.canConvert(QVariant::Int)) {
             expireTimeout = 60000;
         } else {
@@ -147,7 +157,11 @@ QSharedPointer<Notification> NotificationServer::buildNotification(NotificationI
         }
 
         ntype = Notification::Type::SnapDecision;
-    } else if(hints.find(INTERACTIVE_HINT) != hints.end() || hints.find(INTERACTIVE_COMPAT_HINT) != hints.end()) {
+    } else if(hints.find(INTERACTIVE_HINT) != hints.end()
+#ifdef UBUNTU_HINT_COMPAT
+              || hints.find(INTERACTIVE_COMPAT_HINT) != hints.end()
+#endif // UBUNTU_HINT_COMPAT
+             ) {
         ntype = Notification::Type::Interactive;
         expireTimeout = 5000;
     }
@@ -276,9 +290,12 @@ unsigned int NotificationServer::Notify(const QString &app_name, uint replaces_i
     notification->setSummary(summary);
     notification->setHints(hints);
 
-    QVariant secondaryIcon = (hints.find(SECONDARY_ICON_HINT) != hints.end()) ?
-                             hints[SECONDARY_ICON_HINT] :
-                             hints[SECONDARY_ICON_COMPAT_HINT];
+    QVariant secondaryIcon =
+#ifdef UBUNTU_HINT_COMPAT
+                             (hints.find(SECONDARY_ICON_HINT) == hints.end()) ?
+                             hints[SECONDARY_ICON_COMPAT_HINT] :
+#endif // UBUNTU_HINT_COMPAT
+                             hints[SECONDARY_ICON_HINT];
     notification->setSecondaryIcon(secondaryIcon.toString());
 
     QVariant value = hints[VALUE_HINT];
