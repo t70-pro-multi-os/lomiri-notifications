@@ -1,3 +1,8 @@
+lomiri-notifications (1.3.0) UNRELEASED; urgency=medium
+
+
+ -- Guido Berhoerster <guido+ubports@berhoerster.name>  Tue, 09 Aug 2022 11:49:22 +0200
+
 lomiri-notifications (1.2.0) focal; urgency=medium
 
   * Release version 1.2.0.
