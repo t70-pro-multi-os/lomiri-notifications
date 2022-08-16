@@ -28,6 +28,20 @@
 
 static const char* LOCAL_OWNER = "local";
 
+#ifdef UBUNTU_HINT_COMPAT
+static const char *compat_hints[][2] = {
+    { VALUE_TINT_COMPAT_HINT, VALUE_TINT_HINT },
+    { TRUNCATION_COMPAT_HINT, TRUNCATION_HINT },
+    { SNAP_COMPAT_HINT, SNAP_HINT },
+    { SECONDARY_ICON_COMPAT_HINT, SECONDARY_ICON_HINT },
+    { NON_SHAPED_ICON_COMPAT_HINT, NON_SHAPED_ICON_HINT },
+    { INTERACTIVE_COMPAT_HINT, INTERACTIVE_HINT },
+    { TIMEOUT_COMPAT_HINT, TIMEOUT_HINT },
+    { SWIPE_COMPAT_HINT, SWIPE_HINT },
+    { 0, 0 }
+};
+#endif // UBUNTU_HINT_COMPAT
+
 static bool isAuthorised(const QString& clientId, const QSharedPointer<Notification> &notification)
 {
     return (clientId == LOCAL_OWNER) || (notification->getClientId() == clientId);
@@ -92,14 +106,9 @@ QStringList NotificationServer::GetCapabilities() const {
     capabilities.push_back(TIMEOUT_HINT);
     capabilities.push_back(SWIPE_HINT);
 #ifdef UBUNTU_HINT_COMPAT
-    capabilities.push_back(VALUE_TINT_COMPAT_HINT);
-    capabilities.push_back(TRUNCATION_COMPAT_HINT);
-    capabilities.push_back(SNAP_COMPAT_HINT);
-    capabilities.push_back(SECONDARY_ICON_COMPAT_HINT);
-    capabilities.push_back(NON_SHAPED_ICON_COMPAT_HINT);
-    capabilities.push_back(INTERACTIVE_COMPAT_HINT);
-    capabilities.push_back(TIMEOUT_COMPAT_HINT);
-    capabilities.push_back(SWIPE_COMPAT_HINT);
+    for (int i = 0; compat_hints[i][0] != 0; i++) {
+        capabilities.push_back(compat_hints[i][0]);
+    }
 #endif // UBUNTU_HINT_COMPAT
 
     return capabilities;
@@ -140,16 +149,8 @@ QSharedPointer<Notification> NotificationServer::buildNotification(NotificationI
     if(hints.find(SYNCH_HINT) != hints.end()) {
         expireTimeout = 3000;
         ntype = Notification::Type::Confirmation;
-    } else if (hints.find(SNAP_HINT) != hints.end()
-#ifdef UBUNTU_HINT_COMPAT
-               || hints.find(SNAP_COMPAT_HINT) != hints.end()
-#endif // UBUNTU_HINT_COMPAT
-              ) {
-        QVariant u =
-#ifdef UBUNTU_HINT_COMPAT
-            (hints.find(TIMEOUT_HINT) == hints.end()) ?  hints[TIMEOUT_COMPAT_HINT] :
-#endif // UBUNTU_HINT_COMPAT
-            hints[TIMEOUT_HINT];
+    } else if (hints.find(SNAP_HINT) != hints.end()) {
+        QVariant u = hints[TIMEOUT_HINT];
         if(!u.canConvert(QVariant::Int)) {
             expireTimeout = 60000;
         } else {
@@ -157,11 +158,7 @@ QSharedPointer<Notification> NotificationServer::buildNotification(NotificationI
         }
 
         ntype = Notification::Type::SnapDecision;
-    } else if(hints.find(INTERACTIVE_HINT) != hints.end()
-#ifdef UBUNTU_HINT_COMPAT
-              || hints.find(INTERACTIVE_COMPAT_HINT) != hints.end()
-#endif // UBUNTU_HINT_COMPAT
-             ) {
+    } else if(hints.find(INTERACTIVE_HINT) != hints.end()) {
         ntype = Notification::Type::Interactive;
         expireTimeout = 5000;
     }
@@ -200,7 +197,7 @@ void NotificationServer::serviceUnregistered(const QString &clientId) {
 unsigned int NotificationServer::Notify(const QString &app_name, uint replaces_id,
                            const QString &app_icon, const QString &summary,
                            const QString &body, const QStringList &actions,
-                           const QVariantMap &hints, int /* expire_timeout */) {
+                           const QVariantMap &rawHints, int /* expire_timeout */) {
     const unsigned int FAILURE = 0;
     const int minActions = 4;
     const int maxActions = 14;
@@ -209,6 +206,22 @@ unsigned int NotificationServer::Notify(const QString &app_name, uint replaces_i
 
     bool newNotification = true;
     QString clientId = messageSender();
+
+#ifdef UBUNTU_HINT_COMPAT
+    QVariantMap hints;
+    for (QVariantMap::const_iterator iter = rawHints.constBegin(); iter != rawHints.constEnd(); ++iter) {
+        QString hintName = QString(iter.key());
+        for (int i = 0; compat_hints[i][0] != 0; i++) {
+            if (hintName == compat_hints[i][0]) {
+                hintName = QString(compat_hints[i][1]);
+                break;
+            }
+        }
+        hints.insert(hintName, QVariant(iter.value()));
+    }
+#else
+    QVariantMap hints = rawHints;
+#endif // UBUNTU_HINT_COMPAT
 
     QSharedPointer<Notification> notification;
     if (replaces_id != 0) {
