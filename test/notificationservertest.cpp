@@ -318,7 +318,17 @@ void testGetCapabilities() {
         MENU_MODEL_HINT,
         INTERACTIVE_HINT,
         TIMEOUT_HINT,
-        SWIPE_HINT
+        SWIPE_HINT,
+#ifdef UBUNTU_HINT_COMPAT
+        VALUE_TINT_COMPAT_HINT,
+        TRUNCATION_COMPAT_HINT,
+        SNAP_COMPAT_HINT,
+        SECONDARY_ICON_COMPAT_HINT,
+        NON_SHAPED_ICON_COMPAT_HINT,
+        INTERACTIVE_COMPAT_HINT,
+        TIMEOUT_COMPAT_HINT,
+        SWIPE_COMPAT_HINT
+#endif // UBUNTU_HINT_COMPAT
     };
     QCOMPARE(capabilities, expected);
 }

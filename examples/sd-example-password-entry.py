@@ -71,7 +71,7 @@ def bus_acquired(bus, name):
     menu = Gio.Menu();
 
     password_item = Gio.MenuItem.new ("Password:", "notifications.password");
-    password_item.set_attribute_value ("x-canonical-type", GLib.Variant.new_string("com.canonical.snapdecision.textfield"));
+    password_item.set_attribute_value ("x-lomiri-type", GLib.Variant.new_string("com.canonical.snapdecision.textfield"));
     password_item.set_attribute_value ('x-echo-mode-password', GLib.Variant.new_boolean(True))
     menu.append_item (password_item);
 
@@ -115,7 +115,7 @@ def pushNotification (title, body, icon):
             GLib.Variant.new_variant(menu_model_actions.end()));
     menu_model_paths.add_value (entry);
 
-    n.set_hint ("x-canonical-private-menu-model", menu_model_paths.end ());
+    n.set_hint ("x-lomiri-private-menu-model", menu_model_paths.end ());
 
     # indicate to the notification-daemon, that we want to use snap-decisions
     n.set_hint ("x-lomiri-snap-decisions", GLib.Variant.new_string("true"));

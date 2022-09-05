@@ -48,17 +48,17 @@ capabilities = {'actions':                              False,
         'urgency':                              False,
         'value':                                False,
         'x-lomiri-value-bar-tint':           False,
-        'x-canonical-private-synchronous':      False,
-        'x-canonical-private-icon-only':        False,
-        'x-canonical-truncation':               False,
+        'x-lomiri-private-synchronous':      False,
+        'x-lomiri-private-icon-only':        False,
+        'x-lomiri-truncation':               False,
         'x-lomiri-snap-decisions':             False,
         'x-lomiri-snap-decisions-timeout':   False,
-        'x-canonical-snap-decisions-swipe':     False,
+        'x-lomiri-snap-decisions-swipe':     False,
         'x-lomiri-switch-to-application':    False,
-        'x-canonical-secondary-icon':           False,
+        'x-lomiri-secondary-icon':           False,
         'x-lomiri-private-affirmative-tint': False,
         'x-lomiri-private-rejection-tint':   False,
-        'x-canonical-private-menu-model':       False,
+        'x-lomiri-private-menu-model':       False,
         'x-lomiri-non-shaped-icon':          False}
 
 def initCaps ():
@@ -111,28 +111,28 @@ def printCaps ():
         print "\tx-lomiri-value-bar-tint"
     if capabilities['image/svg+xml']:
         print "\timage/svg+xml"
-    if capabilities['x-canonical-private-synchronous']:
-        print "\tx-canonical-private-synchronous"
-    if capabilities['x-canonical-private-icon-only']:
-        print "\tx-canonical-private-icon-only"
-    if capabilities['x-canonical-truncation']:
-        print "\tx-canonical-truncation"
+    if capabilities['x-lomiri-private-synchronous']:
+        print "\tx-lomiri-private-synchronous"
+    if capabilities['x-lomiri-private-icon-only']:
+        print "\tx-lomiri-private-icon-only"
+    if capabilities['x-lomiri-truncation']:
+        print "\tx-lomiri-truncation"
     if capabilities['x-lomiri-snap-decisions']:
         print "\tx-lomiri-snap-decisions"
     if capabilities['x-lomiri-snap-decisions-timeout']:
         print "\tx-lomiri-snap-decisions-timeout"
-    if capabilities['x-canonical-snap-decisions-swipe']:
-        print "\tx-canonical-snap-decisions-swipe"
+    if capabilities['x-lomiri-snap-decisions-swipe']:
+        print "\tx-lomiri-snap-decisions-swipe"
     if capabilities['x-lomiri-switch-to-application']:
         print "\tx-lomiri-switch-to-application"
-    if capabilities['x-canonical-secondary-icon']:
-        print "\tx-canonical-secondary-icon"
+    if capabilities['x-lomiri-secondary-icon']:
+        print "\tx-lomiri-secondary-icon"
     if capabilities['x-lomiri-private-affirmative-tint']:
         print "\tx-lomiri-private-affirmative-tint"
     if capabilities['x-lomiri-private-rejection-tint']:
         print "\tx-lomiri-private-rejection-tint"
-    if capabilities['x-canonical-private-menu-model']:
-        print "\tx-canonical-private-menu-model"
+    if capabilities['x-lomiri-private-menu-model']:
+        print "\tx-lomiri-private-menu-model"
     if capabilities['x-lomiri-non-shaped-icon']:
         print "\tx-lomiri-non-shaped-icon"
 

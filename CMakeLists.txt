@@ -10,12 +10,16 @@ if(PROJECT_BINARY_DIR STREQUAL PROJECT_SOURCE_DIR)
 endif()
 
 option(private_dbus "Use private dbus namespace to prevent clashes during development." OFF)
+option(ENABLE_UBUNTU_COMPAT "Enable compatibility with deprecated hints from Ubuntu" OFF)
 
 include(cmake/coverage.cmake)
 include(FindPkgConfig)
 include (GNUInstallDirs)
 
 add_definitions(-DQT_NO_KEYWORDS)
+if(ENABLE_UBUNTU_COMPAT)
+add_definitions(-DUBUNTU_HINT_COMPAT)
+endif()
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -pedantic -Werror -Wextra")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -pedantic -Werror -Wextra")

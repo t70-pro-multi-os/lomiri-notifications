@@ -45,12 +45,12 @@ if __name__ == '__main__':
 	example.printCaps ()
 
 	# be nice and check for required capabilities
-	if not example.capabilities['x-canonical-private-icon-only']:
+	if not example.capabilities['x-lomiri-private-icon-only']:
 		sys.exit (2)
 
 	# try the icon-only case
 	n = pynotify.Notification ("", # for a11y-reasons put something meaningfull here
                                    "", # for a11y-reasons put something meaningfull here
                                    "notification-device-eject")
-	n.set_hint_string ("x-canonical-private-icon-only", "true");
+	n.set_hint_string ("x-lomiri-private-icon-only", "true");
 	n.show ()

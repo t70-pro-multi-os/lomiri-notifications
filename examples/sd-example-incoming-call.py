@@ -94,10 +94,10 @@ def pushNotification (title, body, icon):
 
     # indicate to the notification-daemon, that we want to use snap-decisions
     n.set_hint_string ("x-lomiri-snap-decisions", "true");
-    n.set_hint_string ("x-canonical-snap-decisions-swipe", "true");
+    n.set_hint_string ("x-lomiri-snap-decisions-swipe", "true");
     n.set_hint_string ("x-lomiri-private-affirmative-tint", "true");
     n.set_hint_string ("x-lomiri-private-rejection-tint", "true");
-    n.set_hint_string ("x-canonical-secondary-icon", "incoming-call");
+    n.set_hint_string ("x-lomiri-secondary-icon", "incoming-call");
     n.set_urgency (pynotify.URGENCY_CRITICAL)
 
     n.show ()

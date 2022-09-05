@@ -28,6 +28,20 @@
 
 static const char* LOCAL_OWNER = "local";
 
+#ifdef UBUNTU_HINT_COMPAT
+static const char *compat_hints[][2] = {
+    { VALUE_TINT_COMPAT_HINT, VALUE_TINT_HINT },
+    { TRUNCATION_COMPAT_HINT, TRUNCATION_HINT },
+    { SNAP_COMPAT_HINT, SNAP_HINT },
+    { SECONDARY_ICON_COMPAT_HINT, SECONDARY_ICON_HINT },
+    { NON_SHAPED_ICON_COMPAT_HINT, NON_SHAPED_ICON_HINT },
+    { INTERACTIVE_COMPAT_HINT, INTERACTIVE_HINT },
+    { TIMEOUT_COMPAT_HINT, TIMEOUT_HINT },
+    { SWIPE_COMPAT_HINT, SWIPE_HINT },
+    { 0, 0 }
+};
+#endif // UBUNTU_HINT_COMPAT
+
 static bool isAuthorised(const QString& clientId, const QSharedPointer<Notification> &notification)
 {
     return (clientId == LOCAL_OWNER) || (notification->getClientId() == clientId);
@@ -91,6 +105,11 @@ QStringList NotificationServer::GetCapabilities() const {
     capabilities.push_back(INTERACTIVE_HINT);
     capabilities.push_back(TIMEOUT_HINT);
     capabilities.push_back(SWIPE_HINT);
+#ifdef UBUNTU_HINT_COMPAT
+    for (int i = 0; compat_hints[i][0] != 0; i++) {
+        capabilities.push_back(compat_hints[i][0]);
+    }
+#endif // UBUNTU_HINT_COMPAT
 
     return capabilities;
 }
@@ -178,7 +197,7 @@ void NotificationServer::serviceUnregistered(const QString &clientId) {
 unsigned int NotificationServer::Notify(const QString &app_name, uint replaces_id,
                            const QString &app_icon, const QString &summary,
                            const QString &body, const QStringList &actions,
-                           const QVariantMap &hints, int /* expire_timeout */) {
+                           const QVariantMap &rawHints, int /* expire_timeout */) {
     const unsigned int FAILURE = 0;
     const int minActions = 4;
     const int maxActions = 14;
@@ -187,6 +206,22 @@ unsigned int NotificationServer::Notify(const QString &app_name, uint replaces_i
 
     bool newNotification = true;
     QString clientId = messageSender();
+
+#ifdef UBUNTU_HINT_COMPAT
+    QVariantMap hints;
+    for (QVariantMap::const_iterator iter = rawHints.constBegin(); iter != rawHints.constEnd(); ++iter) {
+        QString hintName = QString(iter.key());
+        for (int i = 0; compat_hints[i][0] != 0; i++) {
+            if (hintName == compat_hints[i][0]) {
+                hintName = QString(compat_hints[i][1]);
+                break;
+            }
+        }
+        hints.insert(hintName, QVariant(iter.value()));
+    }
+#else
+    QVariantMap hints = rawHints;
+#endif // UBUNTU_HINT_COMPAT
 
     QSharedPointer<Notification> notification;
     if (replaces_id != 0) {
@@ -268,7 +303,12 @@ unsigned int NotificationServer::Notify(const QString &app_name, uint replaces_i
     notification->setSummary(summary);
     notification->setHints(hints);
 
-    QVariant secondaryIcon = hints[SECONDARY_ICON_HINT];
+    QVariant secondaryIcon =
+#ifdef UBUNTU_HINT_COMPAT
+                             (hints.find(SECONDARY_ICON_HINT) == hints.end()) ?
+                             hints[SECONDARY_ICON_COMPAT_HINT] :
+#endif // UBUNTU_HINT_COMPAT
+                             hints[SECONDARY_ICON_HINT];
     notification->setSecondaryIcon(secondaryIcon.toString());
 
     QVariant value = hints[VALUE_HINT];
