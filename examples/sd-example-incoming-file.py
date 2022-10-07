@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -39,15 +39,15 @@ import example
 
 def action_decline (notification, action):
     if action == "action_decline":
-        print "You are rejecting to receive the file"
+        print("You are rejecting to receive the file")
     else:
-        print "That should not have happened (action_decline)!"
+        print("That should not have happened (action_decline)!")
 
 def action_accept (notification, action):
     if action == "action_accept":
-        print "Accepting incoming file"
+        print("Accepting incoming file")
     else:
-        print "That should not have happened (action_accept)!"
+        print("That should not have happened (action_accept)!")
 
 def pushNotification (title, body, icon):
     n = pynotify.Notification (title, body, icon);

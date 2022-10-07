@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -78,5 +78,5 @@ if __name__ == '__main__':
 		# trigger "undershoot"-effect
 		pushNotification ("notification-keyboard-brightness-off", -1);
 	else:
-		print "The daemon does not support the x-lomiri-private-icon-only hint!"
+		print("The daemon does not support the x-lomiri-private-icon-only hint!")
 

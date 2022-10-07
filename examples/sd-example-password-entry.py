@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -51,16 +51,16 @@ def quit_callback(notification, loop):
 
 def cancel (notification, action, data):
     if action == "cancel":
-        print "Cancel"
+        print("Cancel")
     else:
-        print "That should not have happened (cancel)!"
+        print("That should not have happened (cancel)!")
 
 def connect (notification, action, data):
     if action == "connect":
         global password
-        print "password entered: " + password
+        print(("password entered: " + password))
     else:
-        print "That should not have happened (connect)!"
+        print("That should not have happened (connect)!")
 
 def password_changed (action, variant):
     global password

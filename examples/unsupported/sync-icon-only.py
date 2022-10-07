@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -54,4 +54,4 @@ if __name__ == '__main__':
 		n.set_hint_string ("x-lomiri-private-synchronous", "true");
 		n.show ()
 	else:
-		print "The daemon does not support sync. icon-only!"
+		print("The daemon does not support sync. icon-only!")

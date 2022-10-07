@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -64,7 +64,7 @@ capabilities = {'actions':                              False,
 def initCaps ():
     caps = pynotify.get_server_caps ()
     if caps is None:
-            print "Failed to receive server caps."
+        print("Failed to receive server caps.")
         sys.exit (1)
 
     for cap in caps:
@@ -72,78 +72,78 @@ def initCaps ():
 
 def printCaps ():
     info = pynotify.get_server_info ()
-    print "Name:          " + info["name"]
-    print "Vendor:        " + info["vendor"]
-    print "Version:       " + info["version"]
-    print "Spec. Version: " + info["spec-version"]
+    print("Name:          " + info["name"])
+    print("Vendor:        " + info["vendor"])
+    print("Version:       " + info["version"])
+    print("Spec. Version: " + info["spec-version"])
 
     caps = pynotify.get_server_caps ()
     if caps is None:
-            print "Failed to receive server caps."
+        print("Failed to receive server caps.")
         sys.exit (1)
 
-    print "Supported capabilities/hints:"
+    print("Supported capabilities/hints:")
     if capabilities['actions']:
-        print "\tactions"
+        print("\tactions")
     if capabilities['body']:
-        print "\tbody"
+        print("\tbody")
     if capabilities['body-hyperlinks']:
-        print "\tbody-hyperlinks"
+        print("\tbody-hyperlinks")
     if capabilities['body-images']:
-        print "\tbody-images"
+        print("\tbody-images")
     if capabilities['body-markup']:
-        print "\tbody-markup"
+        print("\tbody-markup")
     if capabilities['icon-multi']:
-        print "\ticon-multi"
+        print("\ticon-multi")
     if capabilities['icon-static']:
-        print "\ticon-static"
+        print("\ticon-static")
     if capabilities['sound']:
-        print "\tsound"
+        print("\tsound")
     if capabilities['sound-file']:
-        print "\tsound-file"
+        print("\tsound-file")
     if capabilities['suppress-sound']:
-        print "\tsuppress-sound"
+        print("\tsuppress-sound")
     if capabilities['urgency']:
-        print "\turgency"
+        print("\turgency")
     if capabilities['value']:
-        print "\tvalue"
+        print("\tvalue")
     if capabilities['x-lomiri-value-bar-tint']:
-        print "\tx-lomiri-value-bar-tint"
+        print("\tx-lomiri-value-bar-tint")
     if capabilities['image/svg+xml']:
-        print "\timage/svg+xml"
+        print("\timage/svg+xml")
     if capabilities['x-lomiri-private-synchronous']:
-        print "\tx-lomiri-private-synchronous"
+        print("\tx-lomiri-private-synchronous")
     if capabilities['x-lomiri-private-icon-only']:
-        print "\tx-lomiri-private-icon-only"
+        print("\tx-lomiri-private-icon-only")
     if capabilities['x-lomiri-truncation']:
-        print "\tx-lomiri-truncation"
+        print("\tx-lomiri-truncation")
     if capabilities['x-lomiri-snap-decisions']:
-        print "\tx-lomiri-snap-decisions"
+        print("\tx-lomiri-snap-decisions")
     if capabilities['x-lomiri-snap-decisions-timeout']:
-        print "\tx-lomiri-snap-decisions-timeout"
+        print("\tx-lomiri-snap-decisions-timeout")
     if capabilities['x-lomiri-snap-decisions-swipe']:
-        print "\tx-lomiri-snap-decisions-swipe"
+        print("\tx-lomiri-snap-decisions-swipe")
     if capabilities['x-lomiri-switch-to-application']:
-        print "\tx-lomiri-switch-to-application"
+        print("\tx-lomiri-switch-to-application")
     if capabilities['x-lomiri-secondary-icon']:
-        print "\tx-lomiri-secondary-icon"
+        print("\tx-lomiri-secondary-icon")
     if capabilities['x-lomiri-private-affirmative-tint']:
-        print "\tx-lomiri-private-affirmative-tint"
+        print("\tx-lomiri-private-affirmative-tint")
     if capabilities['x-lomiri-private-rejection-tint']:
-        print "\tx-lomiri-private-rejection-tint"
+        print("\tx-lomiri-private-rejection-tint")
     if capabilities['x-lomiri-private-menu-model']:
-        print "\tx-lomiri-private-menu-model"
+        print("\tx-lomiri-private-menu-model")
     if capabilities['x-lomiri-non-shaped-icon']:
-        print "\tx-lomiri-non-shaped-icon"
+        print("\tx-lomiri-non-shaped-icon")
 
-    print "Notes:"
+    print("Notes:")
     if info["name"] == "notify-osd":
-        print "\tx- and y-coordinates hints are ignored"
-        print "\texpire-timeout is ignored"
-        print "\tbody-markup is accepted but filtered"
+        print("\tx- and y-coordinates hints are ignored")
+        print("\texpire-timeout is ignored")
+        print("\tbody-markup is accepted but filtered")
     else:
-        print "\tnone"
+        print("\tnone")
 
 def closedHandler (notification, loop):
-    print "\"closed\"-handler called"
+    print("\"closed\"-handler called")
     loop.quit ()
