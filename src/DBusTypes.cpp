@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2015 Canonical, Ltd.
+ * Copyright (C) 2015 Canonical Ltd.
  *
  * Authors:
  *    Pete Woods <pete.woods@canonical.com>
