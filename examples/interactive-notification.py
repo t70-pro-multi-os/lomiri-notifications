@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -38,18 +38,18 @@ import example
 
 def action_callback (notification, action):
     if action == "action_id":
-        print "Triggering action"
+        print("Triggering action")
     else:
-        print "That should not have happened (action_id)!"
+        print("That should not have happened (action_id)!")
 
 def pushNotification (icon, value):
     n = pynotify.Notification ("Interactive notification",
-                   "Click this notification to trigger the attached action.",
-                   icon);
+                               "Click this notification to trigger the attached action.",
+                               icon);
     n.set_hint_string ("x-lomiri-switch-to-application", value);
     n.set_hint_string ("x-lomiri-secondary-icon", "message");
-        n.add_action ("action_id", "dummy", action_callback);
-        return n
+    n.add_action ("action_id", "dummy", action_callback);
+    return n
 
 if __name__ == '__main__':
     if not pynotify.init ("interactive-notification"):
@@ -62,8 +62,8 @@ if __name__ == '__main__':
     example.printCaps ()
 
     # try the icon-summary-body case
-        loop = gobject.MainLoop ()
+    loop = gobject.MainLoop ()
     n = pushNotification (os.getcwd() + "/assets/avatar4.jpg", "true")
-        n.connect ("closed", example.closedHandler, loop)
+    n.connect ("closed", example.closedHandler, loop)
     n.show ()
-        loop.run ()
+    loop.run ()

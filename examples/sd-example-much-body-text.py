@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -39,15 +39,15 @@ import example
 
 def action_decline (notification, action):
     if action == "decline_id":
-        print "Declined"
+        print("Declined")
     else:
-        print "That should not have happened (action_decline)!"
+        print("That should not have happened (action_decline)!")
 
 def action_ok (notification, action):
     if action == "ok_id":
-        print "Ok"
+        print("Ok")
     else:
-        print "That should not have happened (action_ok)!"
+        print("That should not have happened (action_ok)!")
 
 def pushNotification (title, body, icon):
     n = pynotify.Notification (title, body, icon);

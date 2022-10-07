@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -97,4 +97,4 @@ if __name__ == '__main__':
         time.sleep (1)
 
     else:
-        print "The daemon does not support the x-lomiri-private-icon-only, x-lomiri-non-shaped-icon, value and value-hint hints!"
+        print("The daemon does not support the x-lomiri-private-icon-only, x-lomiri-non-shaped-icon, value and value-hint hints!")

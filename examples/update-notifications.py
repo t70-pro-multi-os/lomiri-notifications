@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -37,42 +37,42 @@ import pynotify
 import example
 
 if __name__ == '__main__':
-	if not pynotify.init ("update-notifications"):
-		sys.exit (1)
+        if not pynotify.init ("update-notifications"):
+                sys.exit (1)
 
-	# call this so we can savely use capabilities dictionary later
-	example.initCaps ()
+        # call this so we can savely use capabilities dictionary later
+        example.initCaps ()
 
-	# show what's supported
-	example.printCaps ()
+        # show what's supported
+        example.printCaps ()
 
-	# try the icon-summary-body case
-	n = pynotify.Notification (
-			"Inital notification (1. notification)",
-			"This is the original content of this notification-bubble.",
-			os.getcwd() + "/assets/avatar1.jpg")
-	n.show ()
-	time.sleep (2); # simulate app activity
+        # try the icon-summary-body case
+        n = pynotify.Notification (
+                        "Inital notification (1. notification)",
+                        "This is the original content of this notification-bubble.",
+                        os.getcwd() + "/assets/avatar1.jpg")
+        n.show ()
+        time.sleep (2); # simulate app activity
 
-	# update the current notification with new content
-	n.update ("Updated notification (1. notification)",
-		  "Here the same bubble with new title- and body-text, even the icon can be changed on the update.",
+        # update the current notification with new content
+        n.update ("Updated notification (1. notification)",
+                  "Here the same bubble with new title- and body-text, even the icon can be changed on the update.",
                   os.getcwd() + "/assets/avatar2.jpg")
-	n.show ();
-	time.sleep (4); # wait longer now
+        n.show ();
+        time.sleep (4); # wait longer now
 
-	# create a new bubble using the icon-summary-body layout
-	n = pynotify.Notification (
-			"Initial layout (2. notification)",
-			"This bubble uses the icon-title-body layout with a secondary icon.",
-			os.getcwd() + "/assets/avatar3.jpg")
+        # create a new bubble using the icon-summary-body layout
+        n = pynotify.Notification (
+                        "Initial layout (2. notification)",
+                        "This bubble uses the icon-title-body layout with a secondary icon.",
+                        os.getcwd() + "/assets/avatar3.jpg")
         n.set_hint_string ("x-lomiri-secondary-icon", "message");
-	n.show ()
-	time.sleep (2); # simulate app activity
+        n.show ()
+        time.sleep (2); # simulate app activity
 
-	# now update current bubble again, but change the layout
-	n.clear_hints()
-	n.update ("Updated layout (2. notification)",
-		  "After the update we now have a bubble using the title-body layout.",
-		  " ")
-	n.show ()
+        # now update current bubble again, but change the layout
+        n.clear_hints()
+        n.update ("Updated layout (2. notification)",
+                  "After the update we now have a bubble using the title-body layout.",
+                  " ")
+        n.show ()

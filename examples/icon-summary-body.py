@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -37,24 +37,24 @@ import gobject
 import example
 
 if __name__ == '__main__':
-	if not pynotify.init ("icon-summary-body"):
-		sys.exit (1)
+        if not pynotify.init ("icon-summary-body"):
+                sys.exit (1)
 
-	# call this so we can savely use capabilities dictionary later
-	example.initCaps ()
+        # call this so we can savely use capabilities dictionary later
+        example.initCaps ()
 
-	# show what's supported
-	example.printCaps ()
+        # show what's supported
+        example.printCaps ()
 
-	loop = gobject.MainLoop ()
+        loop = gobject.MainLoop ()
 
-	# try the icon-summary-body case
-	n = pynotify.Notification ("Bro Coly",
-				   "Hey pal, what's up with the party "
-				   "next weekend? Will you join me "
-				   "and Anna?",
-				   os.getcwd() + "/assets/avatar2.jpg")
+        # try the icon-summary-body case
+        n = pynotify.Notification ("Bro Coly",
+                                   "Hey pal, what's up with the party "
+                                   "next weekend? Will you join me "
+                                   "and Anna?",
+                                   os.getcwd() + "/assets/avatar2.jpg")
         n.set_hint_string ("x-lomiri-secondary-icon", "message")
-	n.show ()
-	n.connect ("closed", example.closedHandler, loop)
-	loop.run ()
+        n.show ()
+        n.connect ("closed", example.closedHandler, loop)
+        loop.run ()

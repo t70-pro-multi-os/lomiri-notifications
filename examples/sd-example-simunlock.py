@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -53,13 +53,13 @@ def activate (action, variant):
     global n
 
     if not variant.get_boolean():
-        print "Cancel"
+        print("Cancel")
         n.close()
 
 def simpin_changed (action, variant):
     global n
     pin = variant.get_string();
-    print "PIN entered: " + pin
+    print(("PIN entered: " + pin))
     n.close()
 
 def bus_acquired(bus, name):

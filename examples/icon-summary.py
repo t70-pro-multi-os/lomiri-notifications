@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -52,7 +52,7 @@ if __name__ == '__main__':
     n = pynotify.Notification ("Upload of image completed",
                    "",
                    os.getcwd() + "/assets/icon_facebook.png")
-        n.set_hint_string ("x-lomiri-non-shaped-icon", "true")
+    n.set_hint_string ("x-lomiri-non-shaped-icon", "true")
 
     n.show ()
     n.connect ("closed", example.closedHandler, loop)

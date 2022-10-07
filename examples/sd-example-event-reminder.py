@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -39,21 +39,21 @@ import example
 
 def action_view (notification, action):
     if action == "view":
-        print "Viewing the thing."
+        print("Viewing the thing.")
     else:
-        print "That should not have happened (action_view)!"
+        print("That should not have happened (action_view)!")
 
 def action_snooze (notification, action):
     if action == "snooze":
-        print "You want to snooze some more you lazy bastard!"
+        print("You want to snooze some more you lazy bastard!")
     else:
-        print "That should not have happened (action_snooze)!"
+        print("That should not have happened (action_snooze)!")
 
 def action_ok (notification, action):
     if action == "ok":
-        print "Getting up is the right thing to do... good for you!"
+        print("Getting up is the right thing to do... good for you!")
     else:
-        print "That should not have happened (action_ok)!"
+        print("That should not have happened (action_ok)!")
 
 def pushNotification (title, body, icon):
     n = pynotify.Notification (title, body, icon);

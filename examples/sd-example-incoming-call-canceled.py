@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ################################################################################
 ##3456789 123456789 123456789 123456789 123456789 123456789 123456789 123456789
@@ -39,45 +39,45 @@ import example
 
 def action_decline_1 (notification, action):
     if action == "action_decline_1":
-        print "Hang up"
+        print("Hang up")
     else:
-        print "That should not have happened (action_decline_1)!"
+        print("That should not have happened (action_decline_1)!")
 
 def action_decline_2 (notification, action):
     if action == "action_decline_2":
-        print "Reject with SMS"
+        print("Reject with SMS")
     else:
-        print "That should not have happened (action_decline_2)!"
+        print("That should not have happened (action_decline_2)!")
 
 def action_decline_3 (notification, action):
     if action == "action_decline_3":
-        print "Dude, my wife is here!"
+        print("Dude, my wife is here!")
     else:
-        print "That should not have happened (action_decline_3)!"
+        print("That should not have happened (action_decline_3)!")
 
 def action_decline_4 (notification, action):
     if action == "action_decline_4":
-        print "I'm sleeping."
+        print("I'm sleeping.")
     else:
-        print "That should not have happened (action_decline_4)!"
+        print("That should not have happened (action_decline_4)!")
 
 def action_decline_5 (notification, action):
     if action == "action_decline_5":
-        print "No time... I'm riding!"
+        print("No time... I'm riding!")
     else:
-        print "That should not have happened (action_decline_5)!"
+        print("That should not have happened (action_decline_5)!")
 
 def action_decline_6 (notification, action):
     if action == "action_decline_6":
-        print "Send SMS..."
+        print("Send SMS...")
     else:
-        print "That should not have happened (action_decline_6)!"
+        print("That should not have happened (action_decline_6)!")
 
 def action_accept (notification, action):
     if action == "action_accept":
-        print "Picking up the phone"
+        print("Picking up the phone")
     else:
-        print "That should not have happened (action_accept)!"
+        print("That should not have happened (action_accept)!")
 
 def pushNotification (title, body, icon):
     n = pynotify.Notification (title, body, icon);
@@ -107,7 +107,7 @@ def pushNotification (title, body, icon):
     return n
 
 def hung_up_timeout (notification):
-    print "Application is hanging up now"
+    print("Application is hanging up now")
     notification.close ()
 
 if __name__ == '__main__':
