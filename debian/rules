@@ -11,7 +11,10 @@ DPKG_EXPORT_BUILDFLAGS = 1
 include /usr/share/dpkg/default.mk
 
 %:
-	dh $@ --parallel --fail-missing
+	dh $@
+
+override_dh_missing:
+	dh_missing --fail-missing
 
 override_dh_auto_configure:
 	# we already defines the flags through dpkg-buildflags, we don't need
