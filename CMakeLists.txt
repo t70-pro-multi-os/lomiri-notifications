@@ -37,6 +37,9 @@ include_directories(${Qt5DBus_INCLUDE_DIRS})
 find_package(Qt5Widgets REQUIRED)
 include_directories(${Qt5Widgets_INCLUDE_DIRS})
 
+find_package(Qt5Quick REQUIRED)
+find_package(Qt5Test REQUIRED)
+
 # Workaround for https://bugreports.qt-project.org/browse/QTBUG-29987
 set(QT_IMPORTS_DIR "${CMAKE_INSTALL_LIBDIR}/qt5/qml")
 
