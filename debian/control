@@ -13,7 +13,6 @@ Build-Depends: debhelper-compat (= 12),
                qml-module-qtquick2,
                qml-module-qttest,
                qtchooser,
-               qt5-default,
                qtdeclarative5-dev-tools,
 Standards-Version: 3.9.4
 
