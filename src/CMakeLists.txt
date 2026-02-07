@@ -51,6 +51,11 @@ set_target_properties(notifyplugin PROPERTIES
   VERSION ${SOVERSION}
 )
 
+target_include_directories(notifybackend
+  PUBLIC
+  ${NOTIFICATIONS_API_INCLUDE_DIRS}
+)
+
 target_link_libraries(
   notifyplugin
   notifybackend
