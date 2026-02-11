@@ -33,21 +33,21 @@
 import os
 import sys
 import time
-import pynotify
+import notify2
 import example
 
 if __name__ == '__main__':
-        if not pynotify.init ("update-notifications"):
+        if not notify2.init ("update-notifications"):
                 sys.exit (1)
 
-        # call this so we can savely use capabilities dictionary later
+        # call this so we can safely use capabilities dictionary later
         example.initCaps ()
 
         # show what's supported
         example.printCaps ()
 
         # try the icon-summary-body case
-        n = pynotify.Notification (
+        n = notify2.Notification (
                         "Inital notification (1. notification)",
                         "This is the original content of this notification-bubble.",
                         os.getcwd() + "/assets/avatar1.jpg")
@@ -62,7 +62,7 @@ if __name__ == '__main__':
         time.sleep (4); # wait longer now
 
         # create a new bubble using the icon-summary-body layout
-        n = pynotify.Notification (
+        n = notify2.Notification (
                         "Initial layout (2. notification)",
                         "This bubble uses the icon-title-body layout with a secondary icon.",
                         os.getcwd() + "/assets/avatar3.jpg")
@@ -71,7 +71,7 @@ if __name__ == '__main__':
         time.sleep (2); # simulate app activity
 
         # now update current bubble again, but change the layout
-        n.clear_hints()
+        n.set_hint_string("x-lomiri-secondary-icon", "")
         n.update ("Updated layout (2. notification)",
                   "After the update we now have a bubble using the title-body layout.",
                   " ")

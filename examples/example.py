@@ -31,7 +31,9 @@
 ##
 ################################################################################
 
-import pynotify
+import os
+import signal
+import notify2
 
 # even in Python this is globally nasty :), do something nicer in your own code
 capabilities = {'actions':                              False,
@@ -62,7 +64,7 @@ capabilities = {'actions':                              False,
         'x-lomiri-non-shaped-icon':          False}
 
 def initCaps ():
-    caps = pynotify.get_server_caps ()
+    caps = notify2.get_server_caps ()
     if caps is None:
         print("Failed to receive server caps.")
         sys.exit (1)
@@ -71,13 +73,13 @@ def initCaps ():
         capabilities[cap] = True
 
 def printCaps ():
-    info = pynotify.get_server_info ()
+    info = notify2.get_server_info ()
     print("Name:          " + info["name"])
     print("Vendor:        " + info["vendor"])
     print("Version:       " + info["version"])
     print("Spec. Version: " + info["spec-version"])
 
-    caps = pynotify.get_server_caps ()
+    caps = notify2.get_server_caps ()
     if caps is None:
         print("Failed to receive server caps.")
         sys.exit (1)
@@ -144,6 +146,7 @@ def printCaps ():
     else:
         print("\tnone")
 
-def closedHandler (notification, loop):
+def closedHandler (notification):
     print("\"closed\"-handler called")
-    loop.quit ()
+    notify2.uninit ()
+    os.kill (os.getpid (), signal.SIGUSR1)

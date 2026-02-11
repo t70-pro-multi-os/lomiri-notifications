@@ -34,27 +34,30 @@
 import os
 import sys
 import time
-import pynotify
+import notify2
 import example
 
 def pushNotification (title, body, icon, secondaryIcon):
-	n = pynotify.Notification (title, body, icon);
+	n = notify2.Notification (title, body, icon);
 	n.set_hint_string ("x-lomiri-append", "true");
 	n.set_hint_string ("x-lomiri-secondary-icon", secondaryIcon);
 	n.show ()
 	time.sleep (3) # simulate a user typing
 
 if __name__ == '__main__':
-	if not pynotify.init ("append-hint-example"):
+	if not notify2.init ("append-hint-example"):
 		sys.exit (1)
 
-	# call this so we can savely use capabilities dictionary later
+	# call this so we can safely use capabilities dictionary later
 	example.initCaps ()
 
 	# show what's supported
 	example.printCaps ()
 
 	# be nice and check for required capabilities
+	if not 'x-lomiri-append' in example.capabilities:
+		sys.exit(1)
+
 	if not example.capabilities['x-lomiri-append']:
 		sys.exit (2)
 

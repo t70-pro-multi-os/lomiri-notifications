@@ -31,10 +31,13 @@
 ################################################################################
 
 import os
+import signal
 import sys
 import time
-import pynotify
-import gobject
+import notify2
+import dbus
+from dbus.mainloop.glib import DBusGMainLoop
+from gi.repository import GLib
 import example
 
 def action_decline_1 (notification, action):
@@ -54,6 +57,7 @@ def action_decline_3 (notification, action):
         print("I missed your call - can you call me now?")
     else:
         print("That should not have happened (action_decline_3)!")
+    loop.quit()
 
 def action_decline_4 (notification, action):
     if action == "action_decline_4":
@@ -80,7 +84,7 @@ def action_accept (notification, action):
         print("That should not have happened (action_accept)!")
 
 def pushNotification (title, body, icon):
-    n = pynotify.Notification (title, body, icon);
+    n = notify2.Notification (title, body, icon);
 
     # NOTE: the order in which actions are added is important... positive
     # always comes first!
@@ -98,16 +102,17 @@ def pushNotification (title, body, icon):
     n.set_hint_string ("x-lomiri-private-affirmative-tint", "true");
     n.set_hint_string ("x-lomiri-private-rejection-tint", "true");
     n.set_hint_string ("x-lomiri-secondary-icon", "incoming-call");
-    n.set_urgency (pynotify.URGENCY_CRITICAL)
+    n.set_urgency (notify2.URGENCY_CRITICAL)
 
     n.show ()
     return n
 
 if __name__ == '__main__':
-    if not pynotify.init ("sd-example-incoming-call"):
+    dbus_loop = DBusGMainLoop()
+    if not notify2.init ("sd-example-incoming-call", mainloop=dbus_loop):
         sys.exit (1)
 
-    # call this so we can savely use capabilities dictionary later
+    # call this so we can safely use capabilities dictionary later
     example.initCaps ()
 
     # show what's supported
@@ -117,10 +122,15 @@ if __name__ == '__main__':
     if not example.capabilities['x-lomiri-snap-decisions']:
         sys.exit (2)
 
-    loop = gobject.MainLoop ()
+    loop = GLib.MainLoop ()
+
+    def quit_app (sig, stack):
+        loop.quit ()
+    signal.signal (signal.SIGUSR1, quit_app)
+
     n = pushNotification ("Incoming call",
                           "Frank Zappa\n+44 (0)7736 027340",
                           os.getcwd() + "/assets/avatar4.jpg")
-    n.connect ("closed", example.closedHandler, loop)
+    n.connect ("closed", example.closedHandler)
 
     loop.run ()

@@ -31,29 +31,37 @@
 ################################################################################
 
 import os
+import signal
 import sys
-import pynotify
-import gobject
+import notify2
+import dbus
+from dbus.mainloop.glib import DBusGMainLoop
+from gi.repository import GLib
 import example
 
 if __name__ == '__main__':
-	if not pynotify.init ("suppress-sound"):
+	dbus_loop = DBusGMainLoop ()
+	if not notify2.init ("suppress-sound", mainloop=dbus_loop):
 		sys.exit (1)
 
-	# call this so we can savely use capabilities dictionary later
+	# call this so we can safely use capabilities dictionary later
 	example.initCaps ()
 
 	# show what's supported
 	example.printCaps ()
 
-	loop = gobject.MainLoop ()
+	loop = GLib.MainLoop ()
+
+	def quit_app (sig, stack):
+		loop.quit ()
+	signal.signal (signal.SIGUSR1, quit_app)
 
 	# try suppress-sound support
-	n = pynotify.Notification ("Lotsof N. Oise",
+	n = notify2.Notification ("Lotsof N. Oise",
 				   "With the popping up of this notification, you should NOT hear a sound being played.",
 				   os.getcwd() + "/assets/avatar2.jpg")
 	n.set_hint_string ("sound-file", "/usr/share/sounds/ubports/notifications/Slick.ogg")
 	n.set_hint_string ("suppress-sound", "true")
 	n.show ()
-	n.connect ("closed", example.closedHandler, loop)
+	n.connect ("closed", example.closedHandler)
 	loop.run ()

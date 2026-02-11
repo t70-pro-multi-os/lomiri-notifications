@@ -31,10 +31,13 @@
 ################################################################################
 
 import os
+import signal
 import sys
 import time
-import pynotify
-import gobject
+import notify2
+import dbus
+from dbus.mainloop.glib import DBusGMainLoop
+from gi.repository import GLib
 import example
 
 def action_decline_1 (notification, action):
@@ -80,7 +83,7 @@ def action_accept (notification, action):
         print("That should not have happened (action_accept)!")
 
 def pushNotification (title, body, icon):
-    n = pynotify.Notification (title, body, icon);
+    n = notify2.Notification (title, body, icon);
 
     # NOTE: the order in which actions are added is important... positive
     # always comes first!
@@ -101,7 +104,7 @@ def pushNotification (title, body, icon):
     # not using the stock clear-color
     n.set_hint_string ("x-lomiri-private-affirmative-tint", "true");
     n.set_hint_string ("x-lomiri-private-rejection-tint", "true");
-    n.set_urgency (pynotify.URGENCY_CRITICAL)
+    n.set_urgency (notify2.URGENCY_CRITICAL)
 
     n.show ()
     return n
@@ -111,10 +114,11 @@ def hung_up_timeout (notification):
     notification.close ()
 
 if __name__ == '__main__':
-    if not pynotify.init ("sd-example-incoming-call-canceled"):
+    dbus_loop = DBusGMainLoop ()
+    if not notify2.init ("sd-example-incoming-call-canceled", mainloop=dbus_loop):
         sys.exit (1)
 
-    # call this so we can savely use capabilities dictionary later
+    # call this so we can safely use capabilities dictionary later
     example.initCaps ()
 
     # show what's supported
@@ -124,13 +128,18 @@ if __name__ == '__main__':
     if not example.capabilities['x-lomiri-private-affirmative-tint'] and not example.capabilities['x-lomiri-private-rejection-tint'] and not example.capabilities['x-lomiri-snap-decisions']:
         sys.exit (2)
 
-    loop = gobject.MainLoop ()
+    loop = GLib.MainLoop ()
+
+    def quit_app (sig, stack):
+        loop.quit ()
+    signal.signal (signal.SIGUSR1, quit_app)
+
     n = pushNotification ("Incoming call",
                           "Bro Coly\n+1 (0)555-27439",
                           os.getcwd() + "/assets/avatar3.jpg")
-    n.connect ("closed", example.closedHandler, loop)
+    n.connect ("closed", example.closedHandler)
 
     # simulate caller hanging up before phone is picked up
-    timeout_id = gobject.timeout_add (3000, hung_up_timeout, n)
+    timeout_id = GLib.timeout_add (5000, hung_up_timeout, n)
 
     loop.run ()

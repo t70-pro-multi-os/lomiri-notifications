@@ -31,23 +31,25 @@
 ################################################################################
 
 import os
+import signal
 import sys
 
+import gi
+gi.require_version('Notify', '0.7')
 from gi.repository import Gio, GLib, Notify
 
 APPLICATION_ID = 'com.canonical.indicator.network.example'
 SIM_UNLOCK_MENU_PATH = '/com/canonical/indicator/network/example/unlocksim'
 SIM_UNLOCK_ACTION_PATH = '/com/canonical/indicator/network/example/unlocksim'
 
-def quit_callback(notification, loop):
+def quit_callback(notification):
     global connection
     global exported_action_group_id
     global exported_menu_model_id
 
     connection.unexport_action_group (exported_action_group_id)
     connection.unexport_menu_model (exported_menu_model_id)
-
-    loop.quit()
+    os.kill (os.getpid (), signal.SIGUSR1)
 
 def activate (action, variant):
     global n
@@ -66,7 +68,7 @@ def bus_acquired(bus, name):
     # menu
     unlock_menu = Gio.Menu();
     pin_unlock = Gio.MenuItem.new ("", "notifications.simunlock");
-    pin_unlock.set_attribute_value ("x-lomiri-type", GLib.Variant.new_string("com.canonical.snapdecision.pinlock"));
+    pin_unlock.set_attribute_value ("x-canonical-type", GLib.Variant.new_string("com.canonical.snapdecision.pinlock"));
     unlock_menu.append_item (pin_unlock);
 
     # actions
@@ -74,7 +76,7 @@ def bus_acquired(bus, name):
     action = Gio.SimpleAction.new_stateful("simunlock", GLib.VariantType.new("b"), GLib.Variant.new_string(""));
     action.connect ("change-state", simpin_changed);
     action.connect ("activate", activate)
-    unlock_actions.insert (action);
+    unlock_actions.add_action (action);
 
     global connection
     connection = bus
@@ -108,8 +110,8 @@ def pushNotification (title, body, icon):
     simNotification.set_hint ("x-lomiri-private-menu-model", menu_model_paths.end ());
 
     # indicate to the notification-daemon, that we want to use snap-decisions
-    simNotification.set_hint_string ("x-lomiri-snap-decisions", "true");
-    simNotification.set_hint_string ("x-lomiri-private-button-tint", "true");
+    simNotification.set_hint ("x-lomiri-snap-decisions", GLib.Variant.new_string("true"));
+    simNotification.set_hint ("x-lomiri-private-button-tint", GLib.Variant.new_string("true"));
 
     Gio.bus_own_name(Gio.BusType.SESSION, APPLICATION_ID, 0, bus_acquired, None, None)
 
@@ -125,9 +127,14 @@ if __name__ == '__main__':
     pin = "0000"
 
     loop = GLib.MainLoop()
+
+    def quit_app (sig, stack):
+        loop.quit ()
+    signal.signal (signal.SIGUSR1, quit_app)
+
     global n
     n = pushNotification ("", "", "")
-    n.connect('closed', quit_callback, loop)
+    n.connect('closed', quit_callback)
     n.show ()
 
     loop.run()

@@ -31,9 +31,12 @@
 ################################################################################
 
 import os
+import signal
 import sys
-import pynotify
-import gobject
+import notify2
+import dbus
+from dbus.mainloop.glib import DBusGMainLoop
+from gi.repository import GLib
 import example
 
 def action_callback (notification, action):
@@ -43,7 +46,7 @@ def action_callback (notification, action):
         print("That should not have happened (action_id)!")
 
 def pushNotification (icon, value):
-    n = pynotify.Notification ("Interactive notification",
+    n = notify2.Notification ("Interactive notification",
                                "Click this notification to trigger the attached action.",
                                icon);
     n.set_hint_string ("x-lomiri-switch-to-application", value);
@@ -52,18 +55,24 @@ def pushNotification (icon, value):
     return n
 
 if __name__ == '__main__':
-    if not pynotify.init ("interactive-notification"):
+    dbus_loop = DBusGMainLoop ()
+    if not notify2.init ("interactive-notification", mainloop=dbus_loop):
         sys.exit (1)
 
-    # call this so we can savely use capabilities dictionary later
+    # call this so we can safely use capabilities dictionary later
     example.initCaps ()
 
     # show what's supported
     example.printCaps ()
 
     # try the icon-summary-body case
-    loop = gobject.MainLoop ()
+    loop = GLib.MainLoop ()
+
+    def quit_app (sig, stack):
+        loop.quit ()
+    signal.signal (signal.SIGUSR1, quit_app)
+
     n = pushNotification (os.getcwd() + "/assets/avatar4.jpg", "true")
-    n.connect ("closed", example.closedHandler, loop)
+    n.connect ("closed", example.closedHandler)
     n.show ()
     loop.run ()
