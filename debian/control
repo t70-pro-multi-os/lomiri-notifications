@@ -7,7 +7,7 @@ Build-Depends: debhelper-compat (= 12),
                pkg-config,
                qtdeclarative5-dev,
                qtbase5-dev-tools,
-               liblomiri-api-dev (>= 0.1.1),
+               liblomiri-shell-api-dev,
                libqtdbustest1-dev,
 # For Qml tests
                qml-module-qtquick2,
