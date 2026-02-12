@@ -32,11 +32,11 @@
 
 import sys
 import time
-import pynotify
+import notify2
 import example
 
 def pushNotification (icon, value):
-	n = pynotify.Notification ("Brightness", # for a11y-reasons supply something meaning full
+	n = notify2.Notification ("Brightness", # for a11y-reasons supply something meaning full
 				   "",           # this needs to be empty!
 				   icon);
 	n.set_hint_int32 ("value", value);
@@ -45,10 +45,10 @@ def pushNotification (icon, value):
 	time.sleep (1)
 
 if __name__ == '__main__':
-	if not pynotify.init ("icon-value"):
+	if not notify2.init ("icon-value"):
 		sys.exit (1)
 
-	# call this so we can savely use capabilities dictionary later
+	# call this so we can safely use capabilities dictionary later
 	example.initCaps ()
 
 	# show what's supported

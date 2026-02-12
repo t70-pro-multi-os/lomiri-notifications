@@ -31,23 +31,28 @@
 ################################################################################
 
 import os
+import signal
 import sys
 
+import dbus
+from dbus.mainloop.glib import DBusGMainLoop
+import gi
+gi.require_version('Notify', '0.7')
 from gi.repository import Gio, GLib, Notify
 
 APPLICATION_ID = 'com.canonical.snapdecisions'
 PASSWORD_MENU_PATH = '/com/canonical/snapdecisions/password'
 PASSWORD_ACTION_PATH = '/com/canonical/snapdecisions/password'
 
-def quit_callback(notification, loop):
+# this will be called only after a long time-out if user takes no action.
+def quit_callback(notification):
     global connection
     global exported_action_group_id
     global exported_menu_model_id
 
     connection.unexport_action_group (exported_action_group_id)
     connection.unexport_menu_model (exported_menu_model_id)
-
-    loop.quit()
+    os.kill (os.getpid (), signal.SIGUSR1)
 
 def cancel (notification, action, data):
     if action == "cancel":
@@ -71,7 +76,7 @@ def bus_acquired(bus, name):
     menu = Gio.Menu();
 
     password_item = Gio.MenuItem.new ("Password:", "notifications.password");
-    password_item.set_attribute_value ("x-lomiri-type", GLib.Variant.new_string("com.canonical.snapdecision.textfield"));
+    password_item.set_attribute_value ("x-canonical-type", GLib.Variant.new_string("com.canonical.snapdecision.textfield"));
     password_item.set_attribute_value ('x-echo-mode-password', GLib.Variant.new_boolean(True))
     menu.append_item (password_item);
 
@@ -79,7 +84,7 @@ def bus_acquired(bus, name):
     actions = Gio.SimpleActionGroup.new();
     password_action = Gio.SimpleAction.new_stateful("password", GLib.VariantType.new("s"), GLib.Variant.new_string(""));
     password_action.connect ("change-state", password_changed);
-    actions.insert (password_action);
+    actions.add_action (password_action);
 
     global connection
     connection = bus
@@ -89,14 +94,15 @@ def bus_acquired(bus, name):
 
     global exported_menu_model_id
     exported_menu_model_id = connection.export_menu_model(PASSWORD_MENU_PATH, menu)
+    assert exported_menu_model_id != 1
 
 def pushNotification (title, body, icon):
     n = Notify.Notification.new(title, body, icon);
 
     # NOTE: the order in which actions are added is important... positive
     # always comes first!
-    n.add_action ("connect", "Connect", connect, None, None);
-    n.add_action ("cancel", "Cancel", cancel, None, None);
+    n.add_action ("connect", "Connect", connect, None);
+    n.add_action ("cancel", "Cancel", cancel, None);
 
     # create the menu-model
     menu_model_actions = GLib.VariantBuilder.new (GLib.VariantType.new ("a{sv}"));
@@ -119,7 +125,7 @@ def pushNotification (title, body, icon):
 
     # indicate to the notification-daemon, that we want to use snap-decisions
     n.set_hint ("x-lomiri-snap-decisions", GLib.Variant.new_string("true"));
-    n.set_hint ("x-lomiri-snap-decisions-timeout", GLib.Variant.new_int32(90000));
+    n.set_hint ("x-lomiri-snap-decisions-timeout", GLib.Variant.new_int32 (90000));
     n.set_hint ("x-lomiri-private-affirmative-tint", GLib.Variant.new_string("true"));
     n.set_hint ("x-lomiri-private-rejection-tint", GLib.Variant.new_string("true"));
     n.set_hint ("x-lomiri-non-shaped-icon", GLib.Variant.new_string("true"));
@@ -129,6 +135,8 @@ def pushNotification (title, body, icon):
     return n
 
 if __name__ == '__main__':
+    DBusGMainLoop (set_as_default=True)
+
     if not Notify.init("sd-example-password-entry"):
         sys.exit (1)
 
@@ -136,10 +144,15 @@ if __name__ == '__main__':
     exported_menu_model_id = 0
     exported_action_group_id = 0
     password = ""
+    
+    loop = GLib.MainLoop ()
 
-    loop = GLib.MainLoop()
+    def quit_app (sig, stack):
+        loop.quit ()
+    signal.signal (signal.SIGUSR1, quit_app)
+
     n = pushNotification ("Connect to \"linksys\"", "", "image://theme/nm-signal-100")
-    n.connect('closed', quit_callback, loop)
+    n.connect('closed', quit_callback)
     n.show ()
 
     loop.run()

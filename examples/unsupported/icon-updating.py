@@ -32,40 +32,42 @@
 
 import sys
 import time
-import pynotify
+import notify2
 import example
-import gtk
+import gi
+gi.require_version ('GdkPixbuf', '2.0')
+from gi.repository import GdkPixbuf
 
 if __name__ == '__main__':
-	if not pynotify.init ("icon-updating"):
-		sys.exit (1);
+	if not notify2.init ("icon-updating"):
+		sys.exit (1)
 
-	# call this so we can savely use capabilities dictionary later
-	example.initCaps ();
+	# call this so we can safely use capabilities dictionary later
+	example.initCaps ()
 
 	# show what's supported
-	example.printCaps ();
+	example.printCaps ()
 
 	# create new notification, set icon using hint "image_path"
-	n = pynotify.Notification ("Test 1/3",
-                                   "Set icon via hint \"image_path\" to logo-icon.");
+	n = notify2.Notification ("Test 1/3",
+                                   "Set icon via hint \"image_path\" to logo-icon.")
 	n.set_hint_string ("image_path",
-                           "/usr/share/icons/Humanity/places/64/distributor-logo.svg");
-	n.show ();
-	time.sleep (4); # wait a bit
+                           "/usr/share/icons/Humanity/places/64/distributor-logo.svg")
+	n.show ()
+	time.sleep (4) # wait a bit
 
 	# update notification using hint image_data
-	n.clear_hints ();
+	n.set_hint_string ("image_path", "")
+
 	n.update ("Test 2/3",
-                  "Set icon via hint \"image_data\" to avatar-photo.");
-	pixbuf = gtk.gdk.pixbuf_new_from_file ("../icons/avatar.png");
-	n.set_icon_from_pixbuf (pixbuf);
-	n.show ();
-	time.sleep (4); # wait a bit
+                  "Set icon via hint \"image_data\" to avatar-photo.")
+	pixbuf = GdkPixbuf.Pixbuf.new_from_file ('assets/avatar1.jpg')
+	n.set_icon_from_pixbuf (pixbuf)
+	n.show ()
+	time.sleep (4) # wait a bit
 
 	# update notification using icon-parameter directly
-	n.clear_hints ();
 	n.update ("Test 3/3",
                   "Set icon via icon-parameter directly to totem-icon.",
-                  "totem");
-	n.show ();
+                  "totem")
+	n.show ()

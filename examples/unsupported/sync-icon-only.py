@@ -32,14 +32,14 @@
 ################################################################################
 
 import sys
-import pynotify
+import notify2
 import example
 
 if __name__ == '__main__':
-	if not pynotify.init ("sync-icon-only"):
+	if not notify2.init ("sync-icon-only"):
 		sys.exit (1)
 
-	# call this so we can savely use capabilities dictionary later
+	# call this so we can safely use capabilities dictionary later
 	example.initCaps ()
 
 	# show what's supported
@@ -47,7 +47,7 @@ if __name__ == '__main__':
 
 	# try sync. icon-only
 	if example.capabilities['x-lomiri-private-icon-only'] and example.capabilities['x-lomiri-private-synchronous']:
-		n = pynotify.Notification ("Eject", # for a11y-reasons put something meaningfull here
+		n = notify2.Notification ("Eject", # for a11y-reasons put something meaningful here
 					   "",
 					   "notification-device-eject")
 		n.set_hint_string ("x-lomiri-private-icon-only", "true");

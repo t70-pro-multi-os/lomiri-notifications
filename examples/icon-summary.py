@@ -31,22 +31,30 @@
 ################################################################################
 
 import os
+import signal
 import sys
-import pynotify
-import gobject
+import notify2 as pynotify
+import dbus
+from dbus.mainloop.glib import DBusGMainLoop
+from gi.repository import GLib
 import example
 
 if __name__ == '__main__':
-    if not pynotify.init ("icon-summary"):
+    dbus_loop = DBusGMainLoop ()
+    if not pynotify.init ("icon-summary", mainloop=dbus_loop):
         sys.exit (1)
 
-    # call this so we can savely use capabilities dictionary later
+    # call this so we can safely use capabilities dictionary later
     example.initCaps ()
 
     # show what's supported
     example.printCaps ()
 
-    loop = gobject.MainLoop ()
+    loop = GLib.MainLoop ()
+
+    def quit_app (sig, stack):
+        loop.quit ()
+    signal.signal (signal.SIGUSR1, quit_app)
 
     # try the icon-summary case
     n = pynotify.Notification ("Upload of image completed",
@@ -55,5 +63,5 @@ if __name__ == '__main__':
     n.set_hint_string ("x-lomiri-non-shaped-icon", "true")
 
     n.show ()
-    n.connect ("closed", example.closedHandler, loop)
+    n.connect ("closed", example.closedHandler)
     loop.run ()

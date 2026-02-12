@@ -31,10 +31,13 @@
 ##
 ################################################################################
 
+import signal
 import sys
 import time
-import pynotify
-import gobject
+import notify2
+import dbus
+from dbus.mainloop.glib import DBusGMainLoop
+from gi.repository import GLib
 import example
 
 def action_decline (notification, action):
@@ -50,7 +53,7 @@ def action_accept (notification, action):
         print("That should not have happened (action_accept)!")
 
 def pushNotification (title, body, icon):
-    n = pynotify.Notification (title, body, icon);
+    n = notify2.Notification (title, body, icon);
 
     # NOTE: the order in which actions are added is important... positive
     # always comes first!
@@ -67,7 +70,8 @@ def pushNotification (title, body, icon):
     return n
 
 if __name__ == '__main__':
-    if not pynotify.init ("sd-example-incoming-file"):
+    dbus_loop = DBusGMainLoop()
+    if not notify2.init ("sd-example-incoming-file", mainloop=dbus_loop):
         sys.exit (1)
 
     # call this so we can savely use capabilities dictionary later
@@ -80,10 +84,18 @@ if __name__ == '__main__':
     if not example.capabilities['x-lomiri-snap-decisions']:
         sys.exit (2)
 
-    loop = gobject.MainLoop ()
+    loop = GLib.MainLoop ()
+
+    # since we are using snap-decisions, this will be called
+    # only once the user acknowledges the decision or
+    # a long time-out
+    def quit_app (sig, stack):
+        loop.quit ()
+    signal.signal (signal.SIGUSR1, quit_app)
+
     n = pushNotification ("Incoming file",
                           "Frank would like to send you the file: essay.pdf",
                           "sync-idle")
-    n.connect ("closed", example.closedHandler, loop)
+    n.connect ("closed", example.closedHandler)
 
     loop.run ()

@@ -31,14 +31,14 @@
 ################################################################################
 
 import sys
-import pynotify
+import notify2
 import example
 
 if __name__ == '__main__':
-	if not pynotify.init ("icon-only"):
+	if not notify2.init ("icon-only"):
 		sys.exit (1)
 
-	# call this so we can savely use capabilities dictionary later
+	# call this so we can safely use capabilities dictionary later
 	example.initCaps ()
 
 	# show what's supported
@@ -49,8 +49,8 @@ if __name__ == '__main__':
 		sys.exit (2)
 
 	# try the icon-only case
-	n = pynotify.Notification ("", # for a11y-reasons put something meaningfull here
-                                   "", # for a11y-reasons put something meaningfull here
+	n = notify2.Notification ("", # for a11y-reasons put something meaningful here
+                                   "", # for a11y-reasons put something meaningful here
                                    "notification-device-eject")
 	n.set_hint_string ("x-lomiri-private-icon-only", "true");
 	n.show ()

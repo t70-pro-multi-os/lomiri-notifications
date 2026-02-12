@@ -1,11 +1,11 @@
 #!/bin/sh
 
-./sd-example-incoming-call.py &
+python3 ./sd-example-incoming-call.py &
 sleep 2
-./sd-example-incoming-file.py &
+python3 ./sd-example-incoming-file.py &
 sleep 2
-./sd-example-morning-alarm.py &
+python3 ./sd-example-morning-alarm.py &
 sleep 2
-./sd-example-much-body-text.py &
+python3 ./sd-example-much-body-text.py &
 sleep 2
-./sd-example-using-button-tint-hint.py &
+python3 ./sd-example-using-button-tint-hint.py &

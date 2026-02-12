@@ -31,26 +31,34 @@
 ##
 ################################################################################
 
+import signal
 import sys
-import pynotify
-import gobject
+import notify2
+import dbus
+from dbus.mainloop.glib import DBusGMainLoop
+from gi.repository import GLib
 import example
 
 if __name__ == '__main__':
-	if not pynotify.init ("summary-body"):
+	dbus_loop = DBusGMainLoop ()
+	if not notify2.init ("summary-body", mainloop=dbus_loop):
 		sys.exit (1)
 
-	# call this so we can savely use capabilities dictionary later
+	# call this so we can safely use capabilities dictionary later
 	example.initCaps ()
 
 	# show what's supported
 	example.printCaps ()
 
-	loop = gobject.MainLoop ()
+	loop = GLib.MainLoop ()
+
+	def quit_app (sig, stack):
+		loop.quit ()
+	signal.signal (signal.SIGUSR1, quit_app)
 
 	# try the summary-body case
-	n = pynotify.Notification ("Totem",
+	n = notify2.Notification ("Totem",
 				   "This is a superfluous notification")
 	n.show ()
-	n.connect ("closed", example.closedHandler, loop)
+	n.connect ("closed", example.closedHandler)
 	loop.run ()

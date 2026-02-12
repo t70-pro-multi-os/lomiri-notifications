@@ -31,10 +31,13 @@
 ################################################################################
 
 import os
+import signal
 import sys
 import time
-import pynotify
-import gobject
+import notify2
+import dbus
+from dbus.mainloop.glib import DBusGMainLoop
+from gi.repository import GLib
 import example
 
 def action_view (notification, action):
@@ -56,7 +59,7 @@ def action_ok (notification, action):
         print("That should not have happened (action_ok)!")
 
 def pushNotification (title, body, icon):
-    n = pynotify.Notification (title, body, icon);
+    n = notify2.Notification (title, body, icon);
 
     # NOTE: the order in which actions are added is important... positive
     # always comes first!
@@ -73,10 +76,11 @@ def pushNotification (title, body, icon):
     return n
 
 if __name__ == '__main__':
-    if not pynotify.init ("sd-example-event-reminder"):
+    dbus_loop = DBusGMainLoop ()
+    if not notify2.init ("sd-example-event-reminder", mainloop=dbus_loop):
         sys.exit (1)
 
-    # call this so we can savely use capabilities dictionary later
+    # call this so we can safely use capabilities dictionary later
     example.initCaps ()
 
     # show what's supported
@@ -88,7 +92,12 @@ if __name__ == '__main__':
         and example.capabilities['x-lomiri-private-affirmative-tint']:
         sys.exit (2)
 
-    loop = gobject.MainLoop ()
+    loop = GLib.MainLoop ()
+
+    def quit_app (sig, stack):
+        loop.quit ()
+    signal.signal (signal.SIGUSR1, quit_app)
+
     n = pushNotification ("Theatre at Ferria Stadium", "at Ferria Stadium in Bilbao, Spain\n07578545317", "")
-    n.connect ("closed", example.closedHandler, loop)
+    n.connect ("closed", example.closedHandler)
     loop.run ()
