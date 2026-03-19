@@ -9,8 +9,19 @@ if(PROJECT_BINARY_DIR STREQUAL PROJECT_SOURCE_DIR)
    message(FATAL_ERROR "In-tree build attempt detected, aborting. Set your build dir outside your source dir, delete CMakeCache.txt from source root and try again.")
 endif()
 
+option(ENABLE_QT6 "Enable building with Qt6" OFF)
 option(private_dbus "Use private dbus namespace to prevent clashes during development." OFF)
 option(ENABLE_UBUNTU_COMPAT "Enable compatibility with deprecated hints from Ubuntu" OFF)
+
+if (ENABLE_QT6 AND ENABLE_UBUNTU_COMPAT)
+    message (FATAL_ERROR "Ubuntu QML compat (ENABLE_UBUNTU_COMPAT) mode is not available for Qt6 builds (ENABLE_QT6)!")
+endif()
+
+if (ENABLE_QT6)
+    set (QT_VERSION_MAJOR 6)
+else()
+    set (QT_VERSION_MAJOR 5)
+endif()
 
 include(cmake/coverage.cmake)
 include(FindPkgConfig)
@@ -18,7 +29,7 @@ include (GNUInstallDirs)
 
 add_definitions(-DQT_NO_KEYWORDS)
 if(ENABLE_UBUNTU_COMPAT)
-add_definitions(-DUBUNTU_HINT_COMPAT)
+    add_definitions(-DUBUNTU_HINT_COMPAT)
 endif()
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -pedantic -Werror -Wextra")
@@ -28,20 +39,11 @@ set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
-find_package(Qt5Core REQUIRED)
-include_directories(${Qt5Core_INCLUDE_DIRS})
-
-find_package(Qt5DBus REQUIRED)
-include_directories(${Qt5DBus_INCLUDE_DIRS})
-
-find_package(Qt5Widgets REQUIRED)
-include_directories(${Qt5Widgets_INCLUDE_DIRS})
-
-find_package(Qt5Quick REQUIRED)
-find_package(Qt5Test REQUIRED)
+find_package(QT NAMES Qt${QT_VERSION_MAJOR})
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core DBus Widgets Quick Test)
 
 # Workaround for https://bugreports.qt-project.org/browse/QTBUG-29987
-set(QT_IMPORTS_DIR "${CMAKE_INSTALL_LIBDIR}/qt5/qml")
+set(QT_IMPORTS_DIR "${CMAKE_INSTALL_LIBDIR}/qt${QT_VERSION_MAJOR}/qml")
 
 include_directories("include")
 include_directories("${CMAKE_BINARY_DIR}/include")

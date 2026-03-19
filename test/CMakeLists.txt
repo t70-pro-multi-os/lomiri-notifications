@@ -4,12 +4,12 @@ function(add_notification_test NAME)
     target_link_libraries(${NAME}
         notifybackend
         ${QTDBUSTEST_LDFLAGS}
-        Qt5::Core
-        Qt5::DBus
-        Qt5::Gui
-        Qt5::Qml
-        Qt5::Test
-        Qt5::Widgets
+        Qt::Core
+        Qt::DBus
+        Qt::Gui
+        Qt::Qml
+        Qt::Test
+        Qt::Widgets
     )
 
     add_test(${NAME} ${NAME})
@@ -19,7 +19,14 @@ function(add_notification_test NAME)
     )
 endfunction()
 
-pkg_check_modules(QTDBUSTEST REQUIRED libqtdbustest-1 REQUIRED)
+set (QTDBUSTEST_PCNAME "libqtdbustest-")
+if (ENABLE_QT6)
+    string (APPEND QTDBUSTEST_PCNAME "qt6")
+else()
+    string (APPEND QTDBUSTEST_PCNAME "1")
+endif()
+
+pkg_check_modules(QTDBUSTEST REQUIRED ${QTDBUSTEST_PCNAME} REQUIRED)
 include_directories(${QTDBUSTEST_INCLUDE_DIRS})
 
 set(DBUS_SERVER_BINARY "${CMAKE_BINARY_DIR}/tools/dbusserver")

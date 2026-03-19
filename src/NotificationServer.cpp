@@ -138,7 +138,13 @@ QSharedPointer<Notification> NotificationServer::buildNotification(NotificationI
     Notification::Urgency urg = Notification::Urgency::Low;
     if(hints.find(URGENCY_HINT) != hints.end()) {
         QVariant u = hints[URGENCY_HINT];
-        if(!u.canConvert(QVariant::Int)) {
+        if(!u.canConvert(
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+            QMetaType::fromType<int>()
+#else
+            QVariant::Int
+#endif
+        )) {
             fprintf(stderr, "Invalid urgency value.\n");
         } else {
             urg = (Notification::Urgency) u.toInt();
@@ -151,7 +157,13 @@ QSharedPointer<Notification> NotificationServer::buildNotification(NotificationI
         ntype = Notification::Type::Confirmation;
     } else if (hints.find(SNAP_HINT) != hints.end()) {
         QVariant u = hints[TIMEOUT_HINT];
-        if(!u.canConvert(QVariant::Int)) {
+        if(!u.canConvert(
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+            QMetaType::fromType<int>()
+#else
+            QVariant::Int
+#endif
+        )) {
             expireTimeout = 60000;
         } else {
             expireTimeout = u.toInt();

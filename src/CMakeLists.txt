@@ -1,4 +1,8 @@
-pkg_check_modules(NOTIFICATIONS_API REQUIRED lomiri-shell-notifications=3)
+set(LOMIRI_API_PKGCONFIG_SUFFIX)
+if(ENABLE_QT6)
+    string(APPEND LOMIRI_API_PKGCONFIG_SUFFIX "-qt6")
+endif()
+pkg_check_modules(NOTIFICATIONS_API REQUIRED lomiri-shell-notifications${LOMIRI_API_PKGCONFIG_SUFFIX}=3)
 
 set(CORE_SRCS
 ActionModel.cpp
@@ -23,7 +27,7 @@ set_source_files_properties(
     INCLUDE "DBusTypes.h"
 )
 
-qt5_add_dbus_adaptor(
+qt_add_dbus_adaptor(
     CORE_SRCS
     "org.freedesktop.Notifications.xml"
     NotificationServer.h
@@ -31,7 +35,7 @@ qt5_add_dbus_adaptor(
     NotificationsAdaptor
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CORE_SRCS
     "org.freedesktop.Notifications.xml"
     NotificationsInterface
@@ -78,16 +82,54 @@ target_link_libraries(
   notifybackend
 )
 
-target_link_libraries(notifybackend Qt5::Widgets Qt5::DBus Qt5::Qml)
+target_link_libraries(notifybackend Qt::Widgets Qt::DBus Qt::Qml)
 
-execute_process(COMMAND ${PKG_CONFIG_EXECUTABLE} --variable=plugindir_suffix lomiri-shell-api OUTPUT_VARIABLE SHELL_INSTALL_QML OUTPUT_STRIP_TRAILING_WHITESPACE)
+execute_process(
+    COMMAND
+    ${PKG_CONFIG_EXECUTABLE} --modversion lomiri-shell-api${LOMIRI_API_PKGCONFIG_SUFFIX}
+    OUTPUT_VARIABLE SHELL_API_VERSION
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+)
+if(SHELL_API_VERSION STREQUAL "")
+    message(FATAL_ERROR "Could not determine version of lomiri-shell-api${LOMIRI_API_PKGCONFIG_SUFFIX}.pc.")
+else()
+    message(STATUS "lomiri-shell-api${LOMIRI_API_PKGCONFIG_SUFFIX} version: ${SHELL_API_VERSION}")
+endif()
+
+set(SHELL_INSTALL_QML_PKGCONFIG_ARGS)
+if(SHELL_API_VERSION VERSION_GREATER_EQUAL "1.1")
+    list(APPEND SHELL_INSTALL_QML_PKGCONFIG_ARGS
+        --define-variable=libdir=${CMAKE_INSTALL_FULL_LIBDIR}
+        --variable=plugindir
+    )
+else()
+    list(APPEND SHELL_INSTALL_QML_PKGCONFIG_ARGS
+        --variable=plugindir_suffix
+    )
+endif()
+
+execute_process(
+    COMMAND
+    ${PKG_CONFIG_EXECUTABLE} ${SHELL_INSTALL_QML_PKGCONFIG_ARGS} lomiri-shell-api${LOMIRI_API_PKGCONFIG_SUFFIX}
+    OUTPUT_VARIABLE SHELL_INSTALL_QML
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+)
 if(SHELL_INSTALL_QML STREQUAL "")
     message(FATAL_ERROR "Could not determine plugin installation dir.")
+else()
+    message(STATUS "Lomiri shell plugin installation dir: ${SHELL_INSTALL_QML}")
 endif()
- 
-execute_process(COMMAND ${PKG_CONFIG_EXECUTABLE} --variable=plugindir lomiri-shell-api OUTPUT_VARIABLE SHELL_PLUGINDIR OUTPUT_STRIP_TRAILING_WHITESPACE)
+
+execute_process(
+    COMMAND
+    ${PKG_CONFIG_EXECUTABLE} --variable=plugindir lomiri-shell-api${LOMIRI_API_PKGCONFIG_SUFFIX}
+    OUTPUT_VARIABLE SHELL_PLUGINDIR
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+)
 if(SHELL_PLUGINDIR STREQUAL "")
     message(FATAL_ERROR "Could not determine plugin import dir.")
+else()
+    message(STATUS "Lomiri shell plugin import dir: ${SHELL_PLUGINDIR}")
 endif()
 
 install(
