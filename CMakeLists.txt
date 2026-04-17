@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.5)
 
-project(lomiri-notifications VERSION 1.3.1 LANGUAGES C CXX)
+project(lomiri-notifications VERSION 1.3.2 LANGUAGES C CXX)
 
 set(SONAME 1)
 set(SOVERSION 1.0.0)

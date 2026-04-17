@@ -1,6 +1,43 @@
+2026-04-17 Mike Gabriel
+
+        * Release 1.3.2 (HEAD -> main, tag: 1.3.2)
+
+2026-02-17 Guido Berhörster
+
+        * Merge branch 'personal/sunweaver/examples-README' into 'main'
+          (6307db5)
+
+2026-02-12 Mike Gabriel
+
+        * examples/README.md: Markdownify file, fix some typos and
+          capitalizations and rephrase here and there. (f82a63f)
+        * Merge branch 'update_examples' into 'main' (402a643)
+
+2026-02-11 gpatel-fr
+
+        * update the python examples with the notify2 library and current Gtk
+          syntax add a README to describe setup and usage and add
+          basic info on notifications (efdc708)
+
+2026-02-12 Guido Berhörster
+
+        * Merge branch
+          'personal/sunweaver/ftbfs-missing-lomiri-shell-notifications'
+          into 'main' (8b46321)
+
+2026-02-12 Mike Gabriel
+
+        * d/control: Replace B-D: liblomiri-api-dev ->
+          liblomiri-shell-api-dev. (1fddb42)
+        * Merge branch 'fix/lomiri-api-includedirs' into 'main' (10fecfd)
+
+2026-02-07 OPNA2608
+
+        * Properly include lomiri-shell-api includedirs (b68e51d)
+
 2025-01-06 Mike Gabriel
 
-        * Release 1.3.1 (HEAD -> main, tag: 1.3.1)
+        * Release 1.3.1 (138dfb1) (tag: 1.3.1)
 
 2024-09-20 Mike Gabriel
 
