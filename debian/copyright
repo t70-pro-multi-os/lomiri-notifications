@@ -1,9 +1,122 @@
-Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: lomiri-notifications
-Source: https://gitlab.com/ubports/core/lomiri-notifications
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://gitlab.com/ubports/development/core/lomiri-notifications/
+Upstream-Name: Lomiri Notifications
 
-Files: *
-Copyright: 2013 Canonical ltd
+Files: examples/example.py
+ examples/icon-summary-body.py
+ examples/icon-summary.py
+ examples/icon-value.py
+ examples/interactive-notification.py
+ examples/low-urgency.py
+ examples/non-shaped-icon-summary-body.py
+ examples/normal-urgency.py
+ examples/sd-example-event-reminder.py
+ examples/sd-example-incoming-call-canceled.py
+ examples/sd-example-incoming-call.py
+ examples/sd-example-incoming-file.py
+ examples/sd-example-morning-alarm.py
+ examples/sd-example-much-body-text.py
+ examples/sd-example-password-entry.py
+ examples/sd-example-simunlock.py
+ examples/sd-example-user-auth.py
+ examples/sd-example-using-button-tint-hint.py
+ examples/sound.py
+ examples/summary-body.py
+ examples/summary-only.py
+ examples/suppress-sound.py
+ examples/unsupported/append-hint-example.py
+ examples/unsupported/icon-only.py
+ examples/unsupported/icon-updating.py
+ examples/unsupported/icon-value.py
+ examples/unsupported/sync-icon-only.py
+ examples/update-notifications.py
+ examples/urgent-urgency.py
+ include/ActionModel.h
+ include/DBusTypes.h
+ include/Notification.h
+ include/NotificationClient.h
+ include/NotificationClientPlugin.h
+ include/NotificationModel.h
+ include/NotificationPlugin.h
+ include/NotificationServer.h
+ include/notify-backend.h.in
+ src/ActionModel.cpp
+ src/DBusTypes.cpp
+ src/Notification.cpp
+ src/NotificationClient.cpp
+ src/NotificationClientPlugin.cpp
+ src/NotificationModel.cpp
+ src/NotificationPlugin.cpp
+ src/NotificationServer.cpp
+ test/tst_NotificationInterface.qml
+ tools/Notifications/Notification.qml
+ tools/Notifications/Notifications.qml
+ tools/Notifications/timings.js
+ tools/clientMainWindow.cpp
+ tools/clientMainWindow.h
+ tools/datatest.qml
+ tools/dbusclient.cpp
+ tools/dbusserver.cpp
+ tools/mainWindow.cpp
+ tools/mainWindow.h
+ tools/serverMainWindow.cpp
+ tools/serverMainWindow.h
+Copyright: 2009, Canonical Ltd.
+  2012, Canonical Ltd.
+  2013, Canonical Ltd.
+  2013-2016, Canonical Ltd.
+  2014, Canonical Ltd.
+  2015, Canonical Ltd.
+License: GPL-3
+
+Files: .gitignore
+ AUTHORS
+ CMakeLists.txt
+ ChangeLog
+ README.txt
+ cmake/coverage.cmake
+ examples/assets/avatar1.jpg
+ examples/assets/avatar2-with-alpha.png
+ examples/assets/avatar2.jpg
+ examples/assets/avatar3.jpg
+ examples/assets/avatar4.jpg
+ examples/assets/avatar5.jpg
+ examples/assets/icon_facebook.png
+ examples/assets/icon_message.png
+ examples/assets/icon_phone.png
+ examples/assets/notification-weekday-alarm.svg
+ examples/trigger-sds.sh
+ include/CMakeLists.txt
+ src/CMakeLists.txt
+ src/org.freedesktop.Notifications.xml
+ src/qmldir
+ test/CMakeLists.txt
+ test/notificationservertest.cpp
+ test/notificationtest.cpp
+ tools/Notifications/graphics/avatar1.jpg
+ tools/Notifications/graphics/avatar2.jpg
+ tools/Notifications/graphics/avatar3.jpg
+ tools/Notifications/graphics/facebook@18.png
+ tools/Notifications/graphics/icon_phone.png
+ tools/Notifications/graphics/tile.png
+ tools/CMakeLists.txt
+ tools/clientMainWindow.ui
+ tools/mainWindow.ui
+ tools/qmltest.cpp
+ tools/serverMainWindow.ui
+ tools/viewer.cpp
+Copyright: 2009-2015, Canonical Ltd.
+License: GPL-3
+Comment:
+ No license headers in files.
+ .
+ Assuming copyright holdership and license from other code files.
+
+Files: debian/*
+Copyright: 2009-2015, Canonical Ltd.
+  2022-2023, Mike Gabriel <mike.gabriel@das-netzwerkteam.de>
+License: GPL-3
+
 License: GPL-3
  This program is free software: you can redistribute it and/or modify
  it under the terms of version 3 of the GNU General Public

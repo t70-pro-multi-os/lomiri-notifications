@@ -1,28 +1,45 @@
 Source: lomiri-notifications
+Standards-Version: 4.7.4
+Maintainer: UBports Developers <developers@ubports.com>
+Uploaders:
+ Mike Gabriel <sunweaver@debian.org>,
+ Marius Gripsgard <marius@ubports.com>,
 Section: libs
-Priority: optional
-Maintainer: UBports Developers <dev@ubports.com>
-Build-Depends: debhelper-compat (= 12),
-               cmake,
-               pkg-config,
-               qtdeclarative5-dev,
-               qtbase5-dev-tools,
-               liblomiri-shell-api-dev,
-               libqtdbustest1-dev,
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ liblomiri-shell-api-dev,
+ libqtdbustest1-dev,
+ pkgconf,
 # For Qml tests
-               qml-module-qtquick2,
-               qml-module-qttest,
-               qtchooser,
-               qtdeclarative5-dev-tools,
-Standards-Version: 3.9.4
+ qml-module-qtquick2,
+ qml-module-qttest,
+ qtbase5-dev-tools,
+ qtchooser,
+ qtdeclarative5-dev,
+ qtdeclarative5-dev-tools,
+Vcs-Browser: https://gitlab.com/ubports/development/core/lomiri-notifications
+Vcs-Git: https://gitlab.com/ubports/development/core/lomiri-notifications.git
+Homepage: https://gitlab.com/ubports/development/core/lomiri-notifications
 
 Package: qml-module-lomiri-notifications
-Provides: lomiri-notifications-impl,
-          lomiri-notifications-impl-3
 Architecture: any
 Multi-Arch: same
-Pre-Depends: ${misc:Pre-Depends}
-Depends: ${shlibs:Depends},
-         ${misc:Depends},
-Description: Lomiri Notifications - shared library
- This package provides an interface and implementation of desktop notifications.
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+Provides:
+ lomiri-notifications-impl,
+ lomiri-notifications-impl-3,
+Description: Lomiri Notifications - QML module
+ Lomiri's implementation of a Free Desktop Notification server. It also
+ provides some additional features as needed on alternative platforms,
+ such as mobile.
+ .
+ Since the shell is implemented in QML, this functionality is implemented
+ as a QML plugin. Notification status is provided as a
+ QAbstractListModel, making integration simple. The exact form of the API
+ is defined by the shell, Lomiri notifications only implements it.
+ .
+ Lomiri notifications does not and will not provide a C/C++ API for
+ sending or receiving notifications. It is QML only.
