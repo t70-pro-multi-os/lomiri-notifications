@@ -9,11 +9,18 @@ Build-Depends:
  debhelper-compat (= 13),
  cmake,
  liblomiri-shell-api-dev,
+ liblomiri-shell-api-qt6-dev,
+ libqtdbustest-qt6-dev,
  libqtdbustest1-dev,
  pkgconf,
 # For Qml tests
  qml-module-qtquick2,
  qml-module-qttest,
+ qml6-module-qtquick,
+ qml6-module-qttest,
+ qt6-base-dev-tools,
+ qt6-declarative-dev,
+ qt6-declarative-dev-tools,
  qtbase5-dev-tools,
  qtchooser,
  qtdeclarative5-dev,
@@ -31,8 +38,30 @@ Depends:
 Provides:
  lomiri-notifications-impl,
  lomiri-notifications-impl-3,
-Description: Lomiri Notifications - QML module
- Lomiri's implementation of a Free Desktop Notification server. It also
+Description: Lomiri Notifications - Qt5 QML module
+ Lomiri's Qt5 implementation of a Free Desktop Notification server. It also
+ provides some additional features as needed on alternative platforms,
+ such as mobile.
+ .
+ Since the shell is implemented in QML, this functionality is implemented
+ as a QML plugin. Notification status is provided as a
+ QAbstractListModel, making integration simple. The exact form of the API
+ is defined by the shell, Lomiri notifications only implements it.
+ .
+ Lomiri notifications does not and will not provide a C/C++ API for
+ sending or receiving notifications. It is QML only.
+
+Package: qml6-module-lomiri-notifications
+Architecture: any
+Multi-Arch: same
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+Provides:
+ lomiri-notifications-impl-qt6,
+ lomiri-notifications-impl-qt6-3,
+Description: Lomiri Notifications - Qt6 QML module
+ Lomiri's Qt6 implementation of a Free Desktop Notification server. It also
  provides some additional features as needed on alternative platforms,
  such as mobile.
  .
