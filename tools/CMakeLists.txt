@@ -1,4 +1,4 @@
-qt5_wrap_ui(GUI_HEADERS mainWindow.ui serverMainWindow.ui clientMainWindow.ui)
+qt_wrap_ui(GUI_HEADERS mainWindow.ui serverMainWindow.ui clientMainWindow.ui)
 
 # Viewer app
 ############
@@ -11,7 +11,7 @@ add_executable(viewer
 )
 
 target_link_libraries(viewer
-  Qt5::Widgets
+  Qt::Widgets
   notifybackend
 )
 
@@ -23,10 +23,10 @@ add_executable(qmltest
 )
 
 target_link_libraries(qmltest
-  Qt5::Qml
-  Qt5::Quick
-  Qt5::DBus
-  Qt5::Widgets
+  Qt::Qml
+  Qt::Quick
+  Qt::DBus
+  Qt::Widgets
   notifybackend
 )
 
@@ -40,8 +40,8 @@ add_executable(dbusserver
 )
 
 target_link_libraries(dbusserver
-  Qt5::Widgets
-  Qt5::DBus
+  Qt::Widgets
+  Qt::DBus
   notifybackend
 )
 
@@ -55,8 +55,8 @@ add_executable(dbusclient
 )
 
 target_link_libraries(dbusclient
-  Qt5::Widgets
-  Qt5::DBus
+  Qt::Widgets
+  Qt::DBus
   notifybackend
 )
 
