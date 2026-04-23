@@ -44,6 +44,8 @@ qt_add_dbus_interface(
 add_library(notifybackend STATIC
 ${CORE_SRCS}
 )
+# Static library that's only used during the build, and linked into shared libraries with PIC enabled. Therefore needs to be PIC as well.
+set_target_properties(notifybackend PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
 
 add_library(notifyplugin MODULE
 NotificationPlugin.cpp
