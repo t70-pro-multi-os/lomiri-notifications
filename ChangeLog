@@ -1,6 +1,37 @@
+2026-06-19 Mike Gabriel
+
+        * Release 1.3.3 (HEAD -> main, tag: 1.3.3)
+
+2026-04-23 Mike Gabriel
+
+        * Merge branch 'add/qt6-support' into 'main' (55e9b61)
+
+2026-04-22 OPNA2608
+
+        * debian: Do Qt5 & Qt6 builds (742eb88)
+
+2026-04-23 OPNA2608
+
+        * src/CMakeLists.txt: Tell CMake to enable PIC for libnotifybackend.a
+          (c9541d9)
+
+2026-03-19 OPNA2608
+
+        * treewide: Support building against Qt6 (ea3005d)
+
 2026-04-17 Mike Gabriel
 
-        * Release 1.3.2 (HEAD -> main, tag: 1.3.2)
+        * Merge branch 'personal/jbicha/debian-sync-20260417' into 'main'
+          (dd6c711)
+
+2026-04-17 Jeremy Bícha
+
+        * debian: sync with Debian (6fdef97)
+          Fixes: #6
+
+2026-04-17 Mike Gabriel
+
+        * Release 1.3.2 (ff8d346) (tag: 1.3.2)
 
 2026-02-17 Guido Berhörster
 
