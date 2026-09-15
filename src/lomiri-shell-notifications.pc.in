@@ -1,0 +1,9 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+includedir=${prefix}/include/lomiri-shell-api
+
+Name: lomiri-shell-notifications
+Description: Lomiri shell Notifications API
+Version: 3
+
+Requires: Qt@QT_VERSION_MAJOR@Core
+Cflags: -I${includedir}
