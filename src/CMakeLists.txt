@@ -2,7 +2,8 @@ set(LOMIRI_API_PKGCONFIG_SUFFIX)
 if(ENABLE_QT6)
     string(APPEND LOMIRI_API_PKGCONFIG_SUFFIX "-qt6")
 endif()
-pkg_check_modules(NOTIFICATIONS_API REQUIRED lomiri-shell-notifications${LOMIRI_API_PKGCONFIG_SUFFIX}=3)
+
+set(NOTIFICATIONS_API_INCLUDE_DIRS ${CMAKE_SOURCE_DIR}/include)
 
 set(CORE_SRCS
 ActionModel.cpp
@@ -17,7 +18,7 @@ NotificationServer.cpp
 ../include/NotificationServer.h
 NotificationClient.cpp
 ../include/NotificationClient.h
-${NOTIFICATIONS_API_INCLUDEDIR}/lomiri/shell/notifications/ModelInterface.h
+${CMAKE_SOURCE_DIR}/include/lomiri/shell/notifications/ModelInterface.h
 )
 
 set_source_files_properties(
@@ -86,53 +87,34 @@ target_link_libraries(
 
 target_link_libraries(notifybackend Qt::Widgets Qt::DBus Qt::Qml)
 
-execute_process(
-    COMMAND
-    ${PKG_CONFIG_EXECUTABLE} --modversion lomiri-shell-api${LOMIRI_API_PKGCONFIG_SUFFIX}
-    OUTPUT_VARIABLE SHELL_API_VERSION
-    OUTPUT_STRIP_TRAILING_WHITESPACE
+# The Notifications interface header (lomiri/shell/notifications/ModelInterface.h),
+# vendored under include/ above, moved here from lomiri-api since this is its sole
+# implementer. Publish it under the same lomiri-shell-notifications pkg-config
+# module other packages (e.g. lomiri's test mock) previously got from there.
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/lomiri-shell-notifications.pc.in
+    ${CMAKE_CURRENT_BINARY_DIR}/lomiri-shell-notifications${LOMIRI_API_PKGCONFIG_SUFFIX}.pc
+    @ONLY
 )
-if(SHELL_API_VERSION STREQUAL "")
-    message(FATAL_ERROR "Could not determine version of lomiri-shell-api${LOMIRI_API_PKGCONFIG_SUFFIX}.pc.")
-else()
-    message(STATUS "lomiri-shell-api${LOMIRI_API_PKGCONFIG_SUFFIX} version: ${SHELL_API_VERSION}")
-endif()
 
-set(SHELL_INSTALL_QML_PKGCONFIG_ARGS)
-if(SHELL_API_VERSION VERSION_GREATER_EQUAL "1.1")
-    list(APPEND SHELL_INSTALL_QML_PKGCONFIG_ARGS
-        --define-variable=libdir=${CMAKE_INSTALL_FULL_LIBDIR}
-        --variable=plugindir
-    )
-else()
-    list(APPEND SHELL_INSTALL_QML_PKGCONFIG_ARGS
-        --variable=plugindir_suffix
-    )
-endif()
-
-execute_process(
-    COMMAND
-    ${PKG_CONFIG_EXECUTABLE} ${SHELL_INSTALL_QML_PKGCONFIG_ARGS} lomiri-shell-api${LOMIRI_API_PKGCONFIG_SUFFIX}
-    OUTPUT_VARIABLE SHELL_INSTALL_QML
-    OUTPUT_STRIP_TRAILING_WHITESPACE
+install(
+  DIRECTORY ${CMAKE_SOURCE_DIR}/include/lomiri
+  DESTINATION ${CMAKE_INSTALL_FULL_INCLUDEDIR}/lomiri-shell-api
 )
-if(SHELL_INSTALL_QML STREQUAL "")
-    message(FATAL_ERROR "Could not determine plugin installation dir.")
-else()
-    message(STATUS "Lomiri shell plugin installation dir: ${SHELL_INSTALL_QML}")
-endif()
 
-execute_process(
-    COMMAND
-    ${PKG_CONFIG_EXECUTABLE} --variable=plugindir lomiri-shell-api${LOMIRI_API_PKGCONFIG_SUFFIX}
-    OUTPUT_VARIABLE SHELL_PLUGINDIR
-    OUTPUT_STRIP_TRAILING_WHITESPACE
+install(
+  FILES ${CMAKE_CURRENT_BINARY_DIR}/lomiri-shell-notifications${LOMIRI_API_PKGCONFIG_SUFFIX}.pc
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig
 )
-if(SHELL_PLUGINDIR STREQUAL "")
-    message(FATAL_ERROR "Could not determine plugin import dir.")
-else()
-    message(STATUS "Lomiri shell plugin import dir: ${SHELL_PLUGINDIR}")
+
+# Convention for where lomiri's own QML plugins install to and get loaded
+# from; other packages implementing a shell interface install their QML
+# plugins here too.
+set(SHELL_PLUGINDIR_SUFFIX lomiri/qml)
+if(ENABLE_QT6)
+    string(APPEND SHELL_PLUGINDIR_SUFFIX "6")
 endif()
+set(SHELL_PLUGINDIR ${CMAKE_INSTALL_FULL_LIBDIR}/${SHELL_PLUGINDIR_SUFFIX})
+set(SHELL_INSTALL_QML ${SHELL_PLUGINDIR})
 
 install(
   TARGETS notifyplugin notifyclientplugin
