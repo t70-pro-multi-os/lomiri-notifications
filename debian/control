@@ -8,8 +8,6 @@ Section: libs
 Build-Depends:
  debhelper-compat (= 13),
  cmake,
- liblomiri-shell-api-dev,
- liblomiri-shell-api-qt6-dev,
  libqtdbustest-qt6-dev,
  libqtdbustest1-dev,
  pkgconf,
@@ -72,3 +70,19 @@ Description: Lomiri Notifications - Qt6 QML module
  .
  Lomiri notifications does not and will not provide a C/C++ API for
  sending or receiving notifications. It is QML only.
+
+Package: liblomiri-shell-notifications-dev
+Section: libdevel
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ ${misc:Depends},
+Description: Lomiri shell Notifications interface (development headers)
+ Lomiri Operating Environment is a convergent work shell designed
+ for use cases on phone, tablet or desktop devices.
+ .
+ This package contains the header-only interface (lomiri-shell-notifications
+ pkg-config module) describing the QAbstractListModel shape a Notifications
+ backend must expose to the shell over QML. Lomiri notifications is its
+ sole implementer; this is not a public C/C++ API for sending or receiving
+ notifications.

@@ -1,0 +1,3 @@
+usr/include/lomiri-shell-api
+usr/lib/*/pkgconfig/lomiri-shell-notifications.pc
+usr/lib/*/pkgconfig/lomiri-shell-notifications-qt6.pc

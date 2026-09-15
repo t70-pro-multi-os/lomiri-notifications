@@ -69,6 +69,16 @@ Copyright: 2009, Canonical Ltd.
   2015, Canonical Ltd.
 License: GPL-3
 
+Files: include/lomiri/shell/notifications/Enums.h
+ include/lomiri/shell/notifications/ModelInterface.h
+ include/lomiri/shell/notifications/NotificationInterface.h
+ include/lomiri/shell/notifications/SourceInterface.h
+Copyright: 2013, Canonical Ltd.
+License: LGPL-3
+Comment:
+ Moved from lomiri-api (include/lomiri/shell/notifications/), which
+ lomiri-notifications implements.
+
 Files: .gitignore
  AUTHORS
  CMakeLists.txt
@@ -130,3 +140,17 @@ License: GPL-3
  On Debian systems, the full text of the GNU General Public
  License version 3 can be found in the file
  `/usr/share/common-licenses/GPL-3'.
+
+License: LGPL-3
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU Lesser General Public License as published
+ by the Free Software Foundation; version 3.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Lesser General Public License for more details.
+ .
+ On Debian systems, the full text of the GNU Lesser General Public
+ License version 3 can be found in the file
+ `/usr/share/common-licenses/LGPL-3'.
