@@ -77,6 +77,10 @@ Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends},
+Breaks:
+ liblomiri-shell-api-dev (<< 0.4.0~),
+Replaces:
+ liblomiri-shell-api-dev (<< 0.4.0~),
 Description: Lomiri shell Notifications interface (development headers)
  Lomiri Operating Environment is a convergent work shell designed
  for use cases on phone, tablet or desktop devices.
