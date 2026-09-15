@@ -1,6 +1,18 @@
+2026-09-15 Mike Gabriel
+
+        * Release 1.4.0 (HEAD -> main, tag: 1.4.0)
+        * Merge branch 'personal/mariogrip/lomiri-launcher-api-move' into
+          'main' (b94b49a)
+
+2026-09-15 Marius Gripsgard
+
+        * debian: Adjust packaging to lomiri-shell-api move (ff4276b)
+        * Vendor the Notifications interface header instead of depending on
+          lomiri-api (69d8d0f)
+
 2026-06-19 Mike Gabriel
 
-        * Release 1.3.3 (HEAD -> main, tag: 1.3.3)
+        * Release 1.3.3 (bb5ccee) (tag: 1.3.3)
 
 2026-04-23 Mike Gabriel
 
