@@ -83,16 +83,23 @@ void NotificationServer::invokeAction(unsigned int id, const QString &action) {
 
 QStringList NotificationServer::GetCapabilities() const {
     QStringList capabilities;
+    // Standard capabilities
     capabilities.push_back("actions");
     capabilities.push_back("body");
     capabilities.push_back("body-markup");
     capabilities.push_back("icon-static");
-    capabilities.push_back("image/svg+xml");
-    capabilities.push_back(VALUE_HINT);
-    capabilities.push_back(VALUE_TINT_HINT);
-    capabilities.push_back(URGENCY_HINT);
+    capabilities.push_back("persistence");
+    capabilities.push_back("sound");
+    // Standard hints advertised as capabilities
+    // TODO: investigate removal or adding vendor-specific prefix
     capabilities.push_back(SOUND_HINT);
     capabilities.push_back(SUPPRESS_SOUND_HINT);
+    capabilities.push_back(URGENCY_HINT);
+    // Non-standard hints/capabilities
+    // TODO: investigate removal or adding vendor-specific prefix
+    capabilities.push_back(VALUE_HINT);
+    // Vendor-specific hints advertised as capabilities
+    capabilities.push_back(VALUE_TINT_HINT);
     capabilities.push_back(SYNCH_HINT);
     capabilities.push_back(ICON_ONLY_HINT);
     capabilities.push_back(AFFIRMATIVE_TINT_HINT);

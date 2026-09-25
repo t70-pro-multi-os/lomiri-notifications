@@ -43,10 +43,10 @@ capabilities = {'actions':                              False,
         'body-markup':                          False,
         'icon-multi':                           False,
         'icon-static':                          False,
+        'persistence':                          False,
         'sound':                                False,
         'sound-file':                           False,
         'suppress-sound':                       False,
-        'image/svg+xml':                        False,
         'urgency':                              False,
         'value':                                False,
         'x-lomiri-value-bar-tint':           False,
@@ -99,6 +99,8 @@ def printCaps ():
         print("\ticon-multi")
     if capabilities['icon-static']:
         print("\ticon-static")
+    if capabilities['persistence']:
+        print("\tpersistence")
     if capabilities['sound']:
         print("\tsound")
     if capabilities['sound-file']:
@@ -111,8 +113,6 @@ def printCaps ():
         print("\tvalue")
     if capabilities['x-lomiri-value-bar-tint']:
         print("\tx-lomiri-value-bar-tint")
-    if capabilities['image/svg+xml']:
-        print("\timage/svg+xml")
     if capabilities['x-lomiri-private-synchronous']:
         print("\tx-lomiri-private-synchronous")
     if capabilities['x-lomiri-private-icon-only']:
