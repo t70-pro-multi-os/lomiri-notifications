@@ -182,8 +182,9 @@ QSharedPointer<Notification> NotificationServer::buildNotification(NotificationI
         expireTimeout = 5000;
     }
 
-    // critical notifications should have infinite timeout
-    if (urg == Notification::Urgency::Critical) {
+    // critical or resident notifications should have infinite timeout
+    if (urg == Notification::Urgency::Critical
+          || hints.find(RESIDENT_HINT) != hints.end()) {
         expireTimeout = -1;
     }
 
