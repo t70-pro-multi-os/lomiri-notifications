@@ -30,12 +30,24 @@ const unsigned int MAX_NOTIFICATIONS = 50;
 #define DBUS_INTERFACE    "org.freedesktop.Notifications"
 #define DBUS_PATH         "/org/freedesktop/Notifications"
 
+/*
+  Standard Hints
+  https://specifications.freedesktop.org/notification/1.3/hints.html
+ */
+#define ACTION_ICONS_HINT "action-icons"
+#define CATEGORY_HINT "category"
+#define DESKTOP_ENTRY_HINT "desktop-entry"
+#define RESIDENT_HINT "resident"
+#define SOUND_HINT "sound-file"
+#define SOUND_NAME_HINT "sound-name"
+#define SUPPRESS_SOUND_HINT "suppress-sound"
+#define TRANSIENT_HINT "transient"
+#define URGENCY_HINT "urgency"
+
+/* Custom hints */
 #define VALUE_HINT "value"
 #define VALUE_TINT_HINT "x-lomiri-value-bar-tint"
 #define VALUE_TINT_COMPAT_HINT "x-canonical-value-bar-tint"
-#define URGENCY_HINT "urgency"
-#define SOUND_HINT "sound-file"
-#define SUPPRESS_SOUND_HINT "suppress-sound"
 #define SYNCH_HINT "x-lomiri-private-synchronous"
 #define SNAP_HINT "x-lomiri-snap-decisions"
 #define SNAP_COMPAT_HINT "x-canonical-snap-decisions"
