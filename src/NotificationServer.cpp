@@ -324,7 +324,21 @@ unsigned int NotificationServer::Notify(const QString &app_name, uint replaces_i
         notification->setActions(actions);
     }
     notification->setBody(body);
-    notification->setIcon(app_icon);
+    // Per spec, image-path takes priority over app_icon. libnotify >= 0.8.4
+    // only sends the notification icon this way when the server reports
+    // spec version >= 1.1, leaving app_icon empty.
+    // Spec 1.1 named the hint image_path; 1.2 renamed it to image-path and
+    // kept image_path as a deprecated alias. Clients pick one based on our
+    // reported spec version (or not at all), so accept both.
+    QString icon = app_icon;
+    for (const auto &imagePathHint : {QStringLiteral("image-path"), QStringLiteral("image_path")}) {
+        const QString imagePath = hints.value(imagePathHint).toString();
+        if (!imagePath.isEmpty()) {
+            icon = imagePath;
+            break;
+        }
+    }
+    notification->setIcon(icon);
     notification->setSummary(summary);
     notification->setHints(hints);
 
