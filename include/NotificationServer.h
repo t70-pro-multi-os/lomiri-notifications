@@ -51,6 +51,9 @@ class NotificationModel;
 class Notification;
 class NotificationsAdaptor;
 
+#include "AppNotificationPolicy.h"
+#include <QHash>
+
 class NotificationServer : public QObject, protected QDBusContext {
 
     Q_OBJECT
@@ -85,10 +88,14 @@ private:
     QString messageSender() const;
 
     QSharedPointer<Notification> buildNotification(NotificationID id, const QVariantMap &hints);
+    AppNotificationPolicy::Settings appSettings(const QString &clientId, const QVariantMap &hints);
     NotificationModel &model;
     unsigned int idCounter;
     QDBusConnection m_connection;
     QDBusServiceWatcher m_watcher;
+    AppNotificationPolicy m_policy;
+    // Sender (and desktop-entry hint) -> app, as long as the sender is connected.
+    QHash<QString, AppNotificationPolicy::Identity> m_identities;
 };
 
 #endif

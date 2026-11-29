@@ -1,3 +1,11 @@
+lomiri-notifications (1.4.0+0~20261025080838.28+ubports26.04.1~1.gbpceaa16+t70pro1) resolute; urgency=medium
+
+  * The per-app notification settings (com.lomiri.notifications.settings)
+    apply to apps that notify over D-Bus: click apps, snaps, Flatpak apps,
+    AppImages and desktop apps, which register in System Settings.
+
+ -- lexia lim <limlexia@gmail.com>  Sun, 29 Nov 2026 13:14:16 +0900
+
 lomiri-notifications (1.4.0) unstable; urgency=medium
 
   * Upstream-provided Debian package for lomiri-notifications. See

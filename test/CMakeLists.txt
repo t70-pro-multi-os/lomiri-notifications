@@ -34,6 +34,7 @@ add_definitions(-DDBUS_SERVER_BINARY="${DBUS_SERVER_BINARY}")
 
 add_notification_test(notificationtest)
 add_notification_test(notificationservertest)
+add_notification_test(apppolicytest)
 
 # Disabled until frontend and backend are fully
 # merged to respective trunks.

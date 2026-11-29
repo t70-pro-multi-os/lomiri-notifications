@@ -213,10 +213,40 @@ QString NotificationServer::messageSender() const {
 
 void NotificationServer::serviceUnregistered(const QString &clientId) {
     m_watcher.removeWatchedService(clientId);
+    for (auto it = m_identities.begin(); it != m_identities.end();) {
+        if (it.key().startsWith(clientId + QLatin1Char('\n')))
+            it = m_identities.erase(it);
+        else
+            ++it;
+    }
     const auto notifications = model.removeAllNotificationsForClient(clientId);
     Q_FOREACH(const auto &notification,  notifications) {
         Q_EMIT NotificationClosed(notification->getID(), 1);
     }
+}
+
+AppNotificationPolicy::Settings NotificationServer::appSettings(const QString &clientId, const QVariantMap &hints) {
+    const QString desktopEntry = hints.value(QStringLiteral(DESKTOP_ENTRY_HINT)).toString();
+    const QString key = clientId + QLatin1Char('\n') + desktopEntry;
+    auto it = m_identities.constFind(key);
+    AppNotificationPolicy::Identity identity;
+    if (it != m_identities.constEnd()) {
+        identity = it.value();
+    } else {
+        uint pid = 0;
+        if (m_connection.interface()) {
+            QDBusReply<uint> reply = m_connection.interface()->servicePid(clientId);
+            if (reply.isValid())
+                pid = reply.value();
+        }
+        identity = m_policy.identifyPid(pid, desktopEntry);
+        // Unique bus names are never reused; watched senders are forgotten
+        // when they go (serviceUnregistered), the rest when the cache fills.
+        if (m_identities.size() >= 256)
+            m_identities.clear();
+        m_identities.insert(key, identity);
+    }
+    return m_policy.settingsFor(identity);
 }
 
 unsigned int NotificationServer::Notify(const QString &app_name, uint replaces_id,
@@ -247,6 +277,27 @@ unsigned int NotificationServer::Notify(const QString &app_name, uint replaces_i
 #else
     QVariantMap hints = rawHints;
 #endif // UBUNTU_HINT_COMPAT
+
+    // The user's settings for the app that sent it (System Settings, app
+    // permissions): turned off, or no bubbles (the only way the shell shows
+    // these), the notification is accepted and closed at once, never shown;
+    // without sounds it is shown silent.
+    if (calledFromDBus() && replaces_id == 0) {
+        const AppNotificationPolicy::Settings settings = appSettings(clientId, hints);
+        if (!settings.enabled || !settings.bubbles) {
+            incrementCounter();
+            while (model.hasNotification(idCounter)) {
+                incrementCounter();
+            }
+            const unsigned int id = idCounter;
+            QMetaObject::invokeMethod(this, [this, id]() { Q_EMIT NotificationClosed(id, 2); },
+                                      Qt::QueuedConnection);
+            return id;
+        }
+        if (!settings.sounds) {
+            hints.insert(QStringLiteral(SUPPRESS_SOUND_HINT), QStringLiteral("true"));
+        }
+    }
 
     QSharedPointer<Notification> notification;
     if (replaces_id != 0) {

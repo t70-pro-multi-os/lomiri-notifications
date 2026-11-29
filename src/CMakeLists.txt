@@ -5,6 +5,10 @@ endif()
 
 set(NOTIFICATIONS_API_INCLUDE_DIRS ${CMAKE_SOURCE_DIR}/include)
 
+# The per-app notification settings (AppNotificationPolicy).
+pkg_check_modules(GIO REQUIRED gio-2.0)
+include_directories(SYSTEM ${GIO_INCLUDE_DIRS})
+
 set(CORE_SRCS
 ActionModel.cpp
 ../include/ActionModel.h
@@ -16,6 +20,8 @@ NotificationModel.cpp
 ../include/NotificationModel.h
 NotificationServer.cpp
 ../include/NotificationServer.h
+AppNotificationPolicy.cpp
+../include/AppNotificationPolicy.h
 NotificationClient.cpp
 ../include/NotificationClient.h
 ${CMAKE_SOURCE_DIR}/include/lomiri/shell/notifications/ModelInterface.h
@@ -85,7 +91,7 @@ target_link_libraries(
   notifybackend
 )
 
-target_link_libraries(notifybackend Qt::Widgets Qt::DBus Qt::Qml)
+target_link_libraries(notifybackend Qt::Widgets Qt::DBus Qt::Qml ${GIO_LDFLAGS})
 
 # The Notifications interface header (lomiri/shell/notifications/ModelInterface.h),
 # vendored under include/ above, moved here from lomiri-api since this is its sole

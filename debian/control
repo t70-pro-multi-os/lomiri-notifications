@@ -10,6 +10,7 @@ Build-Depends:
  cmake,
  libqtdbustest-qt6-dev,
  libqtdbustest1-dev,
+ libglib2.0-dev,
  pkgconf,
 # For Qml tests
  qml-module-qtquick2,
