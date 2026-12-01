@@ -85,8 +85,8 @@ private Q_SLOTS:
         QTest::newRow("flatpak info") << "unconfined" << "0::/" << "[Application]\nname=org.kde.kate\nruntime=x\n"
                                       << "" << "" << base + "dpkg/org.kde.kate/" << "dpkg/org.kde.kate/0";
         QTest::newRow("app launched by lomiri-app-launch (an AppImage)")
-            << "unconfined" << "0::/user.slice/app.slice/app-orca-4711.scope\n" << "" << "t70-appimage-df4d2ee9d40d"
-            << "orca" << base + "dpkg/t70-appimage-df4d2ee9d40d/" << "dpkg/t70-appimage-df4d2ee9d40d/0";
+            << "unconfined" << "0::/user.slice/app.slice/app-orca-4711.scope\n" << "" << "lomiri-appimage-df4d2ee9d40d"
+            << "orca" << base + "dpkg/lomiri-appimage-df4d2ee9d40d/" << "dpkg/lomiri-appimage-df4d2ee9d40d/0";
         QTest::newRow("desktop-entry hint") << "unconfined" << "" << "" << "" << "org.gnome.Evolution.desktop"
                                             << base + "dpkg/org.gnome.Evolution/" << "dpkg/org.gnome.Evolution/0";
         QTest::newRow("unknown") << "unconfined" << "0::/system.slice/foo.service" << "" << "" << ""
@@ -116,7 +116,7 @@ private Q_SLOTS:
         writeFile(proc.path() + "/100/attr/apparmor/current", "snap.signal-desktop.signal-desktop (enforce)\n");
         writeFile(proc.path() + "/200/attr/current", "unconfined\n");
         writeFile(proc.path() + "/200/environ",
-                  QByteArray("HOME=/home/phablet") + '\0' + "APP_ID=t70-appimage-abc" + '\0' + "X=1" + '\0');
+                  QByteArray("HOME=/home/phablet") + '\0' + "APP_ID=lomiri-appimage-abc" + '\0' + "X=1" + '\0');
         writeFile(proc.path() + "/300/attr/current", "unconfined\n");
 
         QHash<QString, AppNotificationPolicy::Settings> settings;
@@ -125,7 +125,7 @@ private Q_SLOTS:
         AppNotificationPolicy policy(new FakeStore(&settings, &registered, &schema), proc.path());
         QCOMPARE(policy.identifyPid(100, QString()).settingsPath,
                  QStringLiteral("/com/lomiri/NotificationSettings/dpkg/signal-desktop/"));
-        QCOMPARE(policy.identifyPid(200, QStringLiteral("orca")).registryEntry, QStringLiteral("dpkg/t70-appimage-abc/0"));
+        QCOMPARE(policy.identifyPid(200, QStringLiteral("orca")).registryEntry, QStringLiteral("dpkg/lomiri-appimage-abc/0"));
         QVERIFY(!policy.identifyPid(300, QString()).known());
         QCOMPARE(policy.identifyPid(300, QStringLiteral("kate")).registryEntry, QStringLiteral("dpkg/kate/0"));
         QVERIFY(!policy.identifyPid(999, QString()).known()); // gone
@@ -139,14 +139,14 @@ private Q_SLOTS:
         AppNotificationPolicy policy(new FakeStore(&settings, &registered, &schema));
 
         const AppNotificationPolicy::Identity app = AppNotificationPolicy::identify(
-            QString(), QString(), QString(), QStringLiteral("t70-appimage-abc"), QString());
+            QString(), QString(), QString(), QStringLiteral("lomiri-appimage-abc"), QString());
         AppNotificationPolicy::Settings off;
         off.enabled = false;
         settings.insert(app.settingsPath, off);
 
         QCOMPARE(policy.settingsFor(app).enabled, false);
         QCOMPARE(policy.settingsFor(app).enabled, false);
-        QCOMPARE(registered, QStringList{QStringLiteral("dpkg/t70-appimage-abc/0")}); // once
+        QCOMPARE(registered, QStringList{QStringLiteral("dpkg/lomiri-appimage-abc/0")}); // once
 
         // Unknown apps and a missing schema change nothing.
         QCOMPARE(policy.settingsFor(AppNotificationPolicy::Identity()).enabled, true);

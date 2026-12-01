@@ -1,3 +1,11 @@
+lomiri-notifications (1.4.0+0~20261025080838.28+ubports26.04.1~1.gbpceaa16+t70pro2) resolute; urgency=medium
+
+  * test/apppolicytest: the AppImage launched by lomiri-app-launch has an
+    app id of lomiri-appimage, lomiri-appimage-<id>, as its entries are
+    named now. No change in the server.
+
+ -- lexia lim <limlexia@gmail.com>  Tue, 01 Dec 2026 21:44:19 +0900
+
 lomiri-notifications (1.4.0+0~20261025080838.28+ubports26.04.1~1.gbpceaa16+t70pro1) resolute; urgency=medium
 
   * The per-app notification settings (com.lomiri.notifications.settings)
